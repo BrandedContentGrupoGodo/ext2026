@@ -91,8 +91,54 @@
     bindFloat(root, reduce);
     bindAncla(root, reduce);
     bindReading(root, reduce);
+    pinChapterBar(root);
     if (local) renderSim(root, now, root.getAttribute("data-hacer-empresa") === "hub");
     return true;
+  }
+
+  function pinChapterBar(root) {
+    var bar = root.querySelector(".bc-sabadell-bar");
+    if (!bar || bar.getAttribute("data-bc-sabadell-pin") === "1") return;
+    bar.setAttribute("data-bc-sabadell-pin", "1");
+    var last = "";
+    var scheduled = false;
+    function measure() {
+      scheduled = false;
+      var offset = 0;
+      var x = Math.max(8, Math.round(window.innerWidth / 2));
+      for (var step = 0; step < 5; step++) {
+        var stack = document.elementsFromPoint(x, Math.min(offset + 1, window.innerHeight - 1));
+        var next = 0;
+        for (var i = 0; i < stack.length; i++) {
+          var el = stack[i];
+          if (!el || el === bar || bar.contains(el) || root.contains(el)) continue;
+          var style;
+          try { style = getComputedStyle(el); } catch (e) { continue; }
+          if (style.position !== "fixed" && style.position !== "sticky") continue;
+          if (style.visibility === "hidden" || style.display === "none" || Number(style.opacity) === 0) continue;
+          var rect = el.getBoundingClientRect();
+          if (rect.width < window.innerWidth * 0.5) continue;
+          if (rect.height < 16 || rect.height > 180) continue;
+          if (rect.bottom <= offset + 0.5) continue;
+          if (rect.top > offset + 8) continue;
+          if (rect.bottom > next) next = rect.bottom;
+        }
+        if (next <= offset + 0.5) break;
+        offset = next;
+      }
+      var value = offset > 0 ? Math.round(offset) + "px" : "0px";
+      if (value === last) return;
+      last = value;
+      bar.style.top = value;
+    }
+    function request() {
+      if (scheduled) return;
+      scheduled = true;
+      window.requestAnimationFrame(measure);
+    }
+    measure();
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request);
   }
 
   function pageHost() {
