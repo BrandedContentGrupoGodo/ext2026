@@ -141,11 +141,11 @@
     },
     {
       number: "06",
-      title: "Próximamente: la historia de Javier",
-      description: "",
-      image: null,
-      href: "#",
-      available: false
+      title: "La startup navarra que conquistó el mundo con una tecnología para reutilizar agua",
+      description: "Javier, CEO y fundador de Uraphex, y Adrián, director de crecimiento (CGO), cuentan cómo nació la idea y qué ha supuesto el reconocimiento de Santander X.",
+      image: "story-06.webp",
+      href: "https://www.lavanguardia.com/economia/20261201/11696796/startup-navarra-encontro-nueva-forma-reutilizar-agua-quimicos-conquisto-mundo-brl.html",
+      available: true
     }
   ];
 
