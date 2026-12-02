@@ -1397,6 +1397,25 @@
   #rilly.rilly-js .rilly-hero .rilly-lede.rilly-reveal { transition-delay: 450ms; }
 }
 
+
+/* Logo oficial de Rilly: siempre negro, sin modificar */
+#rilly .rilly-brand { line-height: 0; }
+#rilly .rilly-brand .rilly-logo {
+  display: block;
+  width: clamp(220px, 30vw, 420px);
+  height: auto;
+  max-width: 100%;
+}
+#rilly .rilly-really { margin-bottom: 20px; }
+@media (prefers-reduced-motion: no-preference) {
+  #rilly.rilly-js .rilly-wordmark:not(.is-in) .rilly-logo { opacity: 0; transform: translateY(18px); }
+  #rilly.rilly-js .rilly-wordmark.is-in .rilly-logo {
+    opacity: 1;
+    transform: none;
+    transition: opacity 800ms var(--rilly-ease) 550ms, transform 900ms var(--rilly-ease) 550ms;
+  }
+}
+
 @keyframes rilly-spin {
   from { transform: rotate(10deg); }
   to { transform: rotate(370deg); }
