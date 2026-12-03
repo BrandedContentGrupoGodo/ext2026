@@ -19,12 +19,12 @@
   },
   {
     "numero": 3,
-    "estado": "proximo",
-    "titulo": "Almudena Cid",
-    "descripcion": "",
-    "imagen": "assets/img/episodio-03.webp",
+    "estado": "publicado",
+    "titulo": "Almudena Cid: “El mayor cambio que he vivido es aceptarme y decirme que soy actriz”",
+    "descripcion": "La exgimnasta, escritora y actriz habla del precio de la excelencia y de lo difícil que es empezar de cero",
+    "imagen": "assets/img/episodio-03.webp?v=20261203",
     "alt": "",
-    "url": ""
+    "url": "https://www.lavanguardia.com/vida/20261204/11699688/almudena-cid-mayor-cambio-he-vivido-aceptarme-decirme-actriz-brl.html"
   },
   {
     "numero": 4,
