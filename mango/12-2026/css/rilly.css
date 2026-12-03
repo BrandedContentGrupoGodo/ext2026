@@ -165,12 +165,12 @@
 
 #rilly .rilly-hero-berta {
   z-index: 1;
-  left: 992px;
-  top: 149px;
-  width: 340px;
-  height: 440px;
+  left: 880px;
+  top: 124px;
+  width: 400px;
+  height: 520px;
   border-radius: 24px;
-  transform: translate3d(0, var(--rilly-py, 0px), 0) rotate(3deg);
+  transform: translate3d(0, var(--rilly-py, 0px), 0) rotate(-2deg);
 }
 
 #rilly .rilly-hero-hilos {
@@ -185,19 +185,19 @@
 
 #rilly .rilly-hero-tools {
   z-index: 3;
-  left: 1181px;
-  top: 510px;
-  width: 210px;
-  height: 270px;
+  left: 736px;
+  top: 478px;
+  width: 240px;
+  height: 300px;
   border-radius: 20px;
-  transform: translate3d(0, var(--rilly-py, 0px), 0) rotate(-5deg);
+  transform: translate3d(0, var(--rilly-py, 0px), 0) rotate(4deg);
 }
 
 #rilly .rilly-seal {
   z-index: 4;
   position: absolute;
-  left: 917px;
-  top: 107px;
+  left: 1214px;
+  top: 82px;
   width: 140px;
   height: 140px;
   border-radius: 50%;
@@ -1129,17 +1129,17 @@
   }
 
   #rilly .rilly-hero-berta {
-    left: 78px;
-    top: 28px;
-    width: 210px;
-    height: 272px;
+    left: 150px;
+    top: 20px;
+    width: 230px;
+    height: 300px;
   }
 
   #rilly .rilly-hero-tools {
-    left: 210px;
-    top: 230px;
-    width: 136px;
-    height: 176px;
+    left: 30px;
+    top: 214px;
+    width: 150px;
+    height: 188px;
   }
 
   #rilly .rilly-hero-hilos {
@@ -1150,7 +1150,7 @@
   }
 
   #rilly .rilly-seal {
-    left: 28px;
+    left: 330px;
     top: 0;
     width: 96px;
     height: 96px;
@@ -1415,6 +1415,26 @@
     transition: opacity 800ms var(--rilly-ease) 550ms, transform 900ms var(--rilly-ease) 550ms;
   }
 }
+
+
+/* Galería de looks: 4 fotos completas en escritorio, carrusel solo en móvil */
+@media (min-width: 768px) {
+  #rilly .rilly-drag { display: none; }
+  #rilly .rilly-rail {
+    width: 100%;
+    margin-right: 0;
+    overflow: visible;
+    cursor: default;
+  }
+  #rilly .rilly-rail img {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    aspect-ratio: 2 / 3;
+  }
+}
+#rilly .rilly-screen-photo img { object-position: center 45%; }
 
 @keyframes rilly-spin {
   from { transform: rotate(10deg); }
