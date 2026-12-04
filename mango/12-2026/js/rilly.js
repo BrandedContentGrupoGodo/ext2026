@@ -1,17 +1,68 @@
-const RILLY_VIDEOS = {
+// Los vídeos se leen de videos.json (misma carpeta que index.html en GitHub Pages).
+// Para activar un vídeo basta con pegar su URL de YouTube en videos.json y hacer push:
+// no hace falta tocar Xalok. Si videos.json falla, se usa este respaldo.
+var RILLY_VIDEOS = {
   short1: '',   // YouTube Short vertical 01 · Empresa
   short2: '',   // YouTube Short vertical 02 · Consumo
   short3: '',   // YouTube Short vertical 03 · Futuro
   campana: ''   // Vídeo de campaña, YouTube horizontal
 };
+var RILLY_SCRIPT_SRC = (document.currentScript && document.currentScript.src) || '';
 
 (function () {
+  var BASE = RILLY_SCRIPT_SRC ? RILLY_SCRIPT_SRC.replace(/js\/[^\/]*$/, '') : '';
   var POSTERS = {
     short1: 'img/short-01-poster.webp',
     short2: '',
     short3: '',
     campana: ''
   };
+  // Fondo difuminado mientras el vídeo está pendiente
+  var WAIT_BG = {
+    short1: '',
+    short2: 'img/hero-look.webp',
+    short3: 'img/showroom.webp',
+    campana: 'img/campana.webp'
+  };
+  var LOCK_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
+  function lockMedia(media, key) {
+    if (media.classList.contains('is-locked')) return;
+    media.classList.add('is-locked');
+    if (WAIT_BG[key] && !media.querySelector('img')) {
+      media.style.setProperty('--rilly-wait', 'url("' + BASE + WAIT_BG[key] + '")');
+      media.classList.add('has-wait-bg');
+    }
+    var lock = document.createElement('p');
+    lock.className = 'rilly-lock';
+    lock.setAttribute('data-bc-nobody', '');
+    lock.innerHTML = LOCK_SVG + '<span>Próximamente</span>';
+    media.appendChild(lock);
+  }
+
+  function unlockMedia(media) {
+    media.classList.remove('is-locked', 'has-wait-bg');
+    var lock = media.querySelector('.rilly-lock');
+    if (lock) lock.parentNode.removeChild(lock);
+  }
+
+  function loadVideoConfig(done) {
+    if (!BASE || typeof fetch !== 'function') { done(); return; }
+    var finished = false;
+    var finish = function () { if (!finished) { finished = true; done(); } };
+    window.setTimeout(finish, 2500);
+    fetch(BASE + 'videos.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (data && typeof data === 'object') {
+          Object.keys(RILLY_VIDEOS).forEach(function (k) {
+            if (typeof data[k] === 'string') RILLY_VIDEOS[k] = data[k];
+          });
+        }
+        finish();
+      })
+      .catch(finish);
+  }
 
   function youtubeId(value) {
     var v = String(value || '').trim();
@@ -38,7 +89,9 @@ const RILLY_VIDEOS = {
       if (!button) return;
       var id = youtubeId(RILLY_VIDEOS[key]);
       var title = button.getAttribute('data-rilly-title') || 'vídeo';
-      if (!id) return;
+      if (!id) { lockMedia(media, key); return; }
+      unlockMedia(media);
+      if (media.classList.contains('is-ready')) return;
       media.classList.add('is-ready');
       button.disabled = false;
       if (!media.querySelector('img') && POSTERS[key]) {
@@ -428,6 +481,7 @@ const RILLY_VIDEOS = {
     if (!root || root.getAttribute('data-rilly-init') === '1') return;
     root.setAttribute('data-rilly-init', '1');
     setupVideos(root);
+    loadVideoConfig(function () { setupVideos(root); });
     setupDrag(root);
     setupScroll(root);
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
