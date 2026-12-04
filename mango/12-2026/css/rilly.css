@@ -1474,6 +1474,42 @@
 }
 #rilly .rilly-lock svg { display: block; width: 18px; height: 18px; }
 
+
+/* Toda la tarjeta de vídeo es clicable cuando hay vídeo */
+#rilly .rilly-media.is-ready:not(.is-playing) { cursor: pointer; }
+#rilly .rilly-campaign > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #rilly .rilly-media.is-ready:not(.is-playing) .rilly-play svg { transition: transform 300ms var(--rilly-ease); }
+  #rilly .rilly-media.is-ready:not(.is-playing):hover .rilly-play svg { transform: scale(1.08); }
+}
+
+
+/* Créditos: forzar alineación a la izquierda (La Vanguardia centra footer/li en el bloque libre) */
+#rilly footer.rilly-credits,
+#rilly .rilly-credits ul,
+#rilly .rilly-credits li,
+#rilly .rilly-credits-role,
+#rilly .rilly-credits-name {
+  text-align: left;
+}
+#rilly .rilly-credits ul { justify-content: flex-start; }
+#rilly .rilly-credits li {
+  align-items: flex-start;
+  margin: 0;
+  padding: 0;
+}
+#rilly .rilly-credits li::before,
+#rilly .rilly-credits li::marker { content: none; }
+#rilly .rilly-credits-role,
+#rilly .rilly-credits-name { display: block; }
+
 @keyframes rilly-spin {
   from { transform: rotate(10deg); }
   to { transform: rotate(370deg); }

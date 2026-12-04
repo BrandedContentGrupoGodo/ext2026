@@ -96,8 +96,13 @@ var RILLY_SCRIPT_SRC = (document.currentScript && document.currentScript.src) ||
       button.disabled = false;
       if (!media.querySelector('img') && POSTERS[key]) {
         addPoster(media, POSTERS[key]);
-      } else if (!media.querySelector('img') && key !== 'campana') {
-        addPoster(media, 'https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg', 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg');
+      } else if (!media.querySelector('img')) {
+        var yt = 'https://i.ytimg.com/vi/' + id + '/';
+        // Shorts: miniatura vertical (oardefault); campaña: horizontal en máxima calidad
+        var chain = key === 'campana'
+          ? [yt + 'maxresdefault.jpg', yt + 'sddefault.jpg', yt + 'hqdefault.jpg']
+          : [yt + 'oardefault.jpg', yt + 'maxresdefault.jpg', yt + 'hqdefault.jpg'];
+        addPoster(media, chain);
         media.classList.add('is-poster');
       }
       if (!media.querySelector('a.rilly-fallback')) {
@@ -108,6 +113,12 @@ var RILLY_SCRIPT_SRC = (document.currentScript && document.currentScript.src) ||
         link.textContent = 'Ver el vídeo: ' + title;
         media.appendChild(link);
       }
+      // Toda la tarjeta reproduce el vídeo, no solo el botón
+      media.addEventListener('click', function (event) {
+        if (media.classList.contains('is-playing')) return;
+        if (event.target.closest('.rilly-play') || event.target.closest('a')) return;
+        button.click();
+      });
       button.addEventListener('click', function () {
         if (media.classList.contains('is-playing')) return;
         var iframe = document.createElement('iframe');
@@ -122,17 +133,25 @@ var RILLY_SCRIPT_SRC = (document.currentScript && document.currentScript.src) ||
     });
   }
 
-  function addPoster(media, src, fallback) {
+  function addPoster(media, sources) {
+    var list = [].concat(sources).filter(Boolean);
+    if (!list.length) return;
     var img = document.createElement('img');
+    var i = 0;
     img.alt = '';
     img.width = 360;
     img.height = 640;
-    img.src = src;
-    if (fallback) {
-      img.addEventListener('error', function () {
-        img.src = fallback;
-      }, { once: true });
+    img.decoding = 'async';
+    function next() {
+      i += 1;
+      if (i < list.length) img.src = list[i];
     }
+    img.addEventListener('error', next);
+    // YouTube devuelve una imagen gris de 120 px cuando no existe esa miniatura
+    img.addEventListener('load', function () {
+      if (img.naturalWidth && img.naturalWidth <= 120) next();
+    });
+    img.src = list[0];
     media.insertBefore(img, media.firstChild);
   }
 
