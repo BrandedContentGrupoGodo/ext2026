@@ -89,7 +89,15 @@ var RILLY_SCRIPT_SRC = (document.currentScript && document.currentScript.src) ||
       if (!button) return;
       var id = youtubeId(RILLY_VIDEOS[key]);
       var title = button.getAttribute('data-rilly-title') || 'vídeo';
-      if (!id) { lockMedia(media, key); return; }
+      if (!id) {
+        if (key === 'campana') {
+          media.hidden = true;
+          return;
+        }
+        lockMedia(media, key);
+        return;
+      }
+      media.hidden = false;
       unlockMedia(media);
       if (media.classList.contains('is-ready')) return;
       media.classList.add('is-ready');

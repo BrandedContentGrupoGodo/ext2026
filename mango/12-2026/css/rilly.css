@@ -1437,6 +1437,9 @@
 #rilly .rilly-screen-photo img { object-position: center 45%; }
 
 
+/* Sin URL de campaña el bloque no se muestra. Con URL, el JS le pone .is-ready. */
+#rilly .rilly-campaign:not(.is-ready) { display: none; }
+
 /* Vídeos pendientes: bloqueados con «Próximamente» hasta que haya URL en videos.json */
 #rilly .rilly-media.is-locked .rilly-play,
 #rilly .rilly-media.is-locked .rilly-soon { display: none; }
