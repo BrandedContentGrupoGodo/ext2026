@@ -1,35 +1,40 @@
 # ACCIONA · Código Cero — Capítulo 13
-## Notas vigentes para generar el fragmento de Xalok
+## Notas vigentes para preparar Xalok
 
 URL de prueba: https://brandedcontentgrupogodo.github.io/ext2026/acciona/cap13/
 
-**Atención:** Hubo una prueba de interacción en la infografía 1 que se descartó por no aportar valor editorial. **El estado final aprobado de la infografía es estático**, igual que el diseño de Figma. No restablecer la versión interactiva de los commits antiguos.
+### Infografía 1 — «Cómo se acredita un edificio sostenible»
 
-### Infografía 1 — Cómo se acredita un edificio sostenible
+**Versión final: animación narrativa de entrada en scroll, sin selección ficticia.**
 
-- La infografía explica cuatro claves completas, visibles simultáneamente y numeradas del 01 al 04.
-- El «04» rojo que aparece sobre el edificio es un elemento decorativo fijo que representa el total de claves; **NO es un indicador de selección ni un botón**.
-- No implementar `mountProof`, ni agregar botones superpuestos, cambio de número en la insignia, `aria-pressed`, estado `.is-active` o controles de teclado artificiales.
-- Esta decisión se aplicó en `main` en los commits:
-  - `9c89e258e585c9a96f44dfd002866e8b87f9e390` — `assets/js/scripts.js`
-  - `4d0fd58138a9bda92ab227c5cc6980ee19dfe90c` — `assets/css/main.css`
-- **NO copiar de versiones anteriores** a estos commits. El contenido debe ser accesible de forma nativa y leíble sin JavaScript.
+- El contenido editorial de los cuatro apartados permanece **exactamente como estaba**, visible y legible.
+- El sello del edificio dice **«VERIFICADO»** (en vez del ambiguo «04»). Es el cierre gráfico de las cuatro comprobaciones, no una acreditación real de un edificio concreto.
+- Al entrar el módulo en viewport, se anima **una sola vez**:
+  1. Entrada sutil del panel izquierdo.
+  2. Aparición de la ilustración del edificio.
+  3. Activación secuencial de las cuatro barras rojas (01 → 04), con leve movimiento de los bloques.
+  4. Aparición final del sello «VERIFICADO».
+- JS: `mountProofStory(root)` en `acciona/cap13/assets/js/scripts.js`; usa `IntersectionObserver`, con fallback sin movimiento.
+- CSS: `assets/css/main.css` tiene animaciones `accionaProof*`, bajo `prefers-reduced-motion: no-preference`.
+- **No reintroducir** `mountProof`, botones invisibles, selección por clic o teclado, `aria-pressed`, número cambiante del sello ni rueda interactiva.
+- Si JavaScript no carga o el usuario solicita menos movimiento, se debe mostrar la infografía completa y el sello sin animación.
+- Los textos dentro de los cuatro bloques y todo el artículo **no se han modificado**.
 
-### Galería de dos fotografías — corrección que SÍ se conserva
+### Galería de dos fotografías — corrección que se mantiene
 
-- Commit de referencia: `ce4c88db8f5e28847d4f44935cb3031a0ea4ff56`.
-- `.bc-acciona__photos`: dos columnas del mismo ancho (`grid-template-columns: repeat(2, minmax(0, 1fr))`).
+- `.bc-acciona__photos`: `grid-template-columns: repeat(2, minmax(0, 1fr))` para columnas iguales.
 - Cada `.bc-acciona__photo`: `aspect-ratio: 16 / 10; overflow: hidden`.
 - `.bc-acciona__photo img`: `width: 100%; height: 100%; object-fit: cover`.
-- Mantener la adaptación móvil a una columna y evitar deformar las fotografías.
+- En móvil sigue pasando a una sola columna.
 
-### Instrucciones de traspaso a Xalok
+### Traspaso para Xalok
 
-1. Revisar `git status` y actualizar la copia local con seguridad. Si es posible y sin perder cambios locales, usar `git pull --ff-only origin main`.
-2. Trabajar desde los archivos actuales de `acciona/cap13/index.html`, `assets/css/main.css`, `assets/js/scripts.js`.
-3. Preparar el fragmento de Xalok con CSS encapsulado en `.bc-acciona`, scripts aislados para `[data-bc-project="acciona-cap13"]` y rutas absolutas de recursos.
-4. No depender de IDs de artículo de Xalok, no modificar los metadatos/JSON-LD que genera el CMS ni interferir con «Ofrecido por».
-5. En QA comprobar: las cuatro claves visibles y legibles, el «04» fijo, las dos fotografías de igual altura en escritorio, la galería a una columna en móvil, y los estilos dentro de la página de prueba de La Vanguardia.
-6. El vídeo continúa sin ID de YouTube validado; no reutilizar el del capítulo anterior.
+1. Ejecutar `git status` y actualizar la copia local de `main` sin perder cambios (`git pull --ff-only origin main` si procede).
+2. Leer el `index.html`, `assets/css/main.css` y `assets/js/scripts.js` **más recientes** de `acciona/cap13/`.
+3. Preparar el fragmento con estilos encapsulados bajo `.bc-acciona`, scripts aislados para `[data-bc-project="acciona-cap13"]` y rutas absolutas.
+4. Preservar el funcionamiento de `mountProofStory(root)` en el HTML integrado y comprobar `IntersectionObserver` dentro del artículo de prueba de La Vanguardia.
+5. Evitar ID de artículo hardcodeado, cambios en JSON-LD o metadatos de Xalok y alteraciones en «Ofrecido por».
+6. QA: orden visual de animación, sello «VERIFICADO» al final, respetar movimiento reducido, legibilidad sin JS, alturas iguales de ambas fotos y responsive.
+7. El ID definitivo de YouTube sigue pendiente: no usar el de otro capítulo.
 
-**Estado definitivo: primera infografía estática; fotografías alineadas.**
+**No sustituir estos archivos por versiones previas de Cursor.**
