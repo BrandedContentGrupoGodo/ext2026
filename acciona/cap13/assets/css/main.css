@@ -461,18 +461,21 @@ body:has(> .bc-acciona) {
   position: absolute;
   right: 4%;
   bottom: 6%;
-  width: 68px;
-  height: 68px;
+  width: 144px;
+  height: 52px;
   margin: 0;
   display: grid;
   place-items: center;
-  border-radius: 50%;
+  border: 2px solid var(--acciona-white-color);
+  border-radius: 4px;
   background-color: var(--acciona-accent-color);
   color: var(--acciona-white-color);
-  font-size: 1.35rem;
-  font-weight: 700;
+  font-size: 0.77rem;
+  font-weight: 800;
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  transform: rotate(-8deg);
 }
 
 .bc-acciona__checks {
@@ -751,14 +754,89 @@ body:has(> .bc-acciona) {
   }
 
   .bc-acciona__proof-badge {
-    width: 56px;
-    height: 56px;
-    font-size: 1.15rem;
+    width: 118px;
+    height: 42px;
+    font-size: 0.63rem;
   }
 
   .bc-acciona__check {
     gap: 8px 12px;
     padding-left: 12px;
+  }
+}
+
+/* Secuencia editorial en scroll: panel -> cuatro criterios -> sello final.
+   Sin JS o con movimiento reducido, la guía permanece completa y legible. */
+@media (prefers-reduced-motion: no-preference) {
+  .bc-acciona__proof[data-proof-motion="ready"] .bc-acciona__proof-badge {
+    opacity: 0;
+  }
+
+  .bc-acciona__proof[data-proof-motion="ready"] .bc-acciona__check {
+    position: relative;
+    border-left-color: var(--acciona-line-gray-color);
+  }
+
+  .bc-acciona__proof[data-proof-motion="ready"] .bc-acciona__check::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -3px;
+    width: 3px;
+    background-color: var(--acciona-accent-color);
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+
+  .bc-acciona__proof.is-animated .bc-acciona__proof-panel {
+    animation: accionaProofPanelIn 450ms ease-out both;
+  }
+
+  .bc-acciona__proof.is-animated .bc-acciona__building {
+    animation: accionaProofBuildingIn 520ms ease-out 200ms both;
+  }
+
+  .bc-acciona__proof.is-animated .bc-acciona__check {
+    animation: accionaProofStepIn 420ms ease-out both;
+  }
+
+  .bc-acciona__proof.is-animated .bc-acciona__check::before {
+    animation: accionaProofLineIn 390ms ease-out both;
+  }
+
+  .bc-acciona__proof.is-animated .bc-acciona__check:nth-child(1),
+  .bc-acciona__proof.is-animated .bc-acciona__check:nth-child(1)::before { animation-delay: 400ms; }
+  .bc-acciona__proof.is-animated .bc-acciona__check:nth-child(2),
+  .bc-acciona__proof.is-animated .bc-acciona__check:nth-child(2)::before { animation-delay: 700ms; }
+  .bc-acciona__proof.is-animated .bc-acciona__check:nth-child(3),
+  .bc-acciona__proof.is-animated .bc-acciona__check:nth-child(3)::before { animation-delay: 1000ms; }
+  .bc-acciona__proof.is-animated .bc-acciona__check:nth-child(4),
+  .bc-acciona__proof.is-animated .bc-acciona__check:nth-child(4)::before { animation-delay: 1300ms; }
+
+  .bc-acciona__proof.is-animated .bc-acciona__proof-badge {
+    animation: accionaProofSealIn 450ms cubic-bezier(.2,.75,.25,1) 1830ms both;
+  }
+
+  @keyframes accionaProofPanelIn {
+    from { opacity: .75; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes accionaProofBuildingIn {
+    from { opacity: .55; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes accionaProofStepIn {
+    from { opacity: .65; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes accionaProofLineIn {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+  }
+  @keyframes accionaProofSealIn {
+    from { opacity: 0; transform: translateY(8px) scale(.92) rotate(-8deg); }
+    to { opacity: 1; transform: translateY(0) scale(1) rotate(-8deg); }
   }
 }
 
