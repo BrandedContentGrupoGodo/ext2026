@@ -36,3 +36,18 @@ URL de prueba: https://brandedcontentgrupogodo.github.io/ext2026/acciona/cap13/
 7. El ID definitivo de YouTube sigue pendiente: no usar el de otro capítulo.
 
 **No sustituir estos archivos por versiones previas de Cursor.**
+
+## Actualización automática del hub — 11/12/2026
+
+**Hub real:** https://www.lavanguardia.com/vida/20251212/11350968/codigo-cero-acciona-empresas-transforman-energia-sostenibilidad-streaming-brl.html
+
+**Capítulo definitivo:** https://www.lavanguardia.com/dinero/20261211/11704095/edificios-cero-emisiones-vivienda-eficiencia-energetica-streaming-brl.html
+
+Se creó un archivo JS independiente en el repositorio `BrandedContentGrupoGodo/ext`:
+`https://brandedcontentgrupogodo.github.io/ext/acciona/2025/hub/assets/js/cap13-20261211.js`
+
+El JS incorpora una tarjeta sin borrar las anteriores, cuando el navegador abra el hub a partir del **viernes 11 de diciembre de 2026 a las 09:00 CET** (hora provisional, se debe verificar con la programación real de Xalok). Admite previsualización anticipada agregando `?accionaCap13Preview=1` al enlace del hub.
+
+**PENDIENTE OBLIGATORIO:** introducir en el HTML libre del **hub real en Xalok**, una sola vez, `<script src="https://brandedcontentgrupogodo.github.io/ext/acciona/2025/hub/assets/js/cap13-20261211.js" defer></script>`. Subir el JS a GitHub **no** actualiza el HTML ya pegado en Xalok. Probar en la vista previa de Xalok antes de cerrar la tarea. Si la fecha/hora de publicación cambia, adaptar el umbral del script.
+
+No reemplazar el hub publicado con `acciona/2025/hub/index.html` del repo: esa versión fuente es más antigua y tiene menos tarjetas que la publicada en La Vanguardia.
