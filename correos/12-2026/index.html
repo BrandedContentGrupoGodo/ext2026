@@ -18,35 +18,6 @@
   </script>
 </head>
 <body>
-<style>
-  .lv-sim-strip { height: 35px; background: #f2f2f2; }
-  .main-header.lv-sim {
-    height: 40px; background: #fff; border-bottom: 1px solid #ddd;
-    display: flex; align-items: center; justify-content: center;
-    font: 700 18px/1 Georgia, serif; color: #111;
-    position: relative; z-index: 3000004;
-  }
-  .main-header.lv-sim.is-sticky { position: fixed; top: 0; left: 0; right: 0; }
-  .lv-sim-spacer { height: 0; }
-  .main-header.lv-sim.is-sticky + .lv-sim-spacer { height: 40px; }
-</style>
-<div class="lv-sim-strip" aria-hidden="true"></div>
-<div class="main-header lv-sim" aria-hidden="true">LA VANGUARDIA · cabecera simulada</div>
-<div class="lv-sim-spacer" aria-hidden="true"></div>
-<script>
-(function () {
-  var h = document.querySelector('.main-header.lv-sim');
-  if (!h) return;
-  var t = 0;
-  window.addEventListener('scroll', function () {
-    window.clearTimeout(t);
-    t = window.setTimeout(function () {
-      h.classList.toggle('is-sticky', window.scrollY > 120);
-    }, 300);
-  }, { passive: true });
-})();
-</script>
-
 <!-- fragment:start -->
 <div class="bc-correos">
 
