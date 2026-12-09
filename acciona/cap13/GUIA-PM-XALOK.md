@@ -1,8 +1,8 @@
 # ACCIONA · Código Cero — Guía para la PM durante las vacaciones
 ## Cómo corregir únicamente textos y cifras de las infografías en Xalok
 
-**Artículo programado para el domingo 13/12/2026**:
-https://www.lavanguardia.com/dinero/20261213/11704095/edificios-cero-emisiones-vivienda-eficiencia-energetica-streaming-brl.html
+**Artículo programado para el viernes 11/12/2026**:
+https://www.lavanguardia.com/dinero/20261211/11704095/edificios-cero-emisiones-vivienda-eficiencia-energetica-streaming-brl.html
 
 Esta guía sirve si el fragmento HTML de Xalok incorpora el mismo marcado que `acciona/cap13/index.html`. **No hemos accedido al fragmento guardado en Xalok para confirmarlo**. Si no aparecen estas clases, NO improvisar una modificación.
 
@@ -61,4 +61,21 @@ Si el cambio implica **añadir o quitar módulos, rediseñar gráficos, cambiar 
 3. No se rompe el formato ni desaparece ninguna cifra.
 4. Si cambia un dato, la fuente y el cuerpo del artículo siguen coherentes.
 5. La galería conserva sus dos fotos de igual altura en escritorio.
-6. La programación de Xalok sigue activa para el domingo 13/12/2026.
+6. La programación de Xalok sigue activa para el viernes 11/12/2026.
+
+### Hub de Código Cero
+
+El hub actual de La Vanguardia es:
+https://www.lavanguardia.com/vida/20251212/11350968/codigo-cero-acciona-empresas-transforman-energia-sostenibilidad-streaming-brl.html
+
+Se ha preparado un script externo para insertar automáticamente una tarjeta nueva **desde el viernes 11/12/2026 a las 09:00 hora de Barcelona**. El script está publicado en el repositorio `BrandedContentGrupoGodo/ext`:
+`https://brandedcontentgrupogodo.github.io/ext/acciona/2025/hub/assets/js/cap13-20261211.js`
+
+**Para que funcione en el hub real, todavía hay que incluir la referencia a este archivo dentro del HTML libre del hub en Xalok.** El simple hecho de subir un archivo JS a GitHub **no modifica** el HTML ya guardado en el CMS.
+
+Insertar una sola vez en el hub:
+```html
+<script src="https://brandedcontentgrupogodo.github.io/ext/acciona/2025/hub/assets/js/cap13-20261211.js" defer></script>
+```
+
+Probar antes del 11 añadiendo `?accionaCap13Preview=1` al final de la URL del hub. La tarjeta debe aparecer solo en esta vista de prueba. Verificar que todas las tarjetas anteriores siguen. En la URL sin parámetro, la nueva tarjeta no debe salir antes de las 09:00 del viernes 11. Una vez pasada esa hora, aparecerá al abrir o refrescar el hub. Si el artículo se publica después de las 09:00, ajustar la hora en el JS antes de instalarlo.
