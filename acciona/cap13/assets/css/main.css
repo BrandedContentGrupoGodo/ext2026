@@ -498,39 +498,6 @@ body:has(> .bc-acciona) {
   border-bottom: 0;
 }
 
-/* Interacción progresiva: sin JS las cuatro claves siguen visibles. */
-.bc-acciona__check[data-proof-enhanced="true"] {
-  position: relative;
-  border-left-color: var(--acciona-line-gray-color);
-}
-
-.bc-acciona__check[data-proof-enhanced="true"]:hover,
-.bc-acciona__check[data-proof-enhanced="true"].is-active {
-  background-color: var(--acciona-light-gray-color);
-}
-
-.bc-acciona__check[data-proof-enhanced="true"].is-active {
-  border-left-color: var(--acciona-accent-color);
-}
-
-.bc-acciona__check-select {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  border-radius: 0;
-  padding: 0;
-  background: transparent;
-  cursor: pointer;
-}
-
-.bc-acciona__check-select:focus-visible {
-  outline: 3px solid var(--acciona-accent-color);
-  outline-offset: -3px;
-}
-
 .bc-acciona__check-num {
   color: var(--acciona-accent-color);
   font-size: clamp(1.55rem, 2vw, 1.85rem);
