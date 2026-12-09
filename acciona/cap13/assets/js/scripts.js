@@ -34,6 +34,29 @@
     frame.appendChild(iframe);
   }
 
+  // Animación narrativa, sin selección: las cuatro claves permanecen visibles.
+  function mountProofStory(root) {
+    var proof = root.querySelector(".bc-acciona__proof");
+    if (!proof || proof.getAttribute("data-proof-motion") === "ready") return;
+
+    if (!window.IntersectionObserver ||
+        (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+      return; // Infografía estática completa como fallback accesible.
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        proof.classList.add("is-animated");
+        observer.unobserve(proof); // Solo una vez.
+        observer.disconnect();
+      });
+    }, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
+
+    proof.setAttribute("data-proof-motion", "ready");
+    observer.observe(proof);
+  }
+
   function mountNavOffset(root) {
     var bar = root.querySelector(".bc-acciona__nav");
     if (!bar || bar.getAttribute("data-bc-acciona-pin") === "1") return;
@@ -103,6 +126,7 @@
     if (!root || root.getAttribute("data-bc-acciona-init") === "true") return;
     root.setAttribute("data-bc-acciona-init", "true");
     mountVideo(root);
+    mountProofStory(root);
     mountNavOffset(root);
   }
 
