@@ -34,7 +34,23 @@
     frame.appendChild(iframe);
   }
 
-  // Animación narrativa, sin selección: las cuatro claves permanecen visibles.
+  // Animación suave del panel al entrar: los checks solo se activan al pulsar cada clave.
+  // Permite marcar toda la fila; el checkbox nativo junto al título funciona sin JS.
+  function mountProofChecklist(root) {
+    var proof = root.querySelector(".bc-acciona__proof");
+    if (!proof || proof.getAttribute("data-proof-checklist") === "ready") return;
+    proof.setAttribute("data-proof-checklist", "ready");
+
+    proof.addEventListener("click", function (event) {
+      var row = event.target.closest(".bc-acciona__check");
+      if (!row || !proof.contains(row)) return;
+      // El label y el input ya activan la casilla de forma nativa.
+      if (event.target.closest(".bc-acciona__check-label")) return;
+      var input = row.querySelector(".bc-acciona__check-input");
+      if (input) input.click();
+    });
+  }
+
   function mountProofStory(root) {
     var proof = root.querySelector(".bc-acciona__proof");
     if (!proof || proof.getAttribute("data-proof-motion") === "ready") return;
@@ -126,6 +142,7 @@
     if (!root || root.getAttribute("data-bc-acciona-init") === "true") return;
     root.setAttribute("data-bc-acciona-init", "true");
     mountVideo(root);
+    mountProofChecklist(root);
     mountProofStory(root);
     mountNavOffset(root);
   }
