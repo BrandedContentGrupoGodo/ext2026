@@ -34,6 +34,58 @@
     frame.appendChild(iframe);
   }
 
+  // Las cuatro comprobaciones son seleccionables sin perder los textos visibles.
+  function mountProof(root) {
+    var proof = root.querySelector(".bc-acciona__proof");
+    if (!proof || proof.getAttribute("data-bc-proof-ready") === "1") return;
+
+    var steps = Array.prototype.slice.call(proof.querySelectorAll(".bc-acciona__check"));
+    var badge = proof.querySelector(".bc-acciona__proof-badge");
+    if (steps.length !== 4 || !badge) return;
+
+    var buttons = [];
+
+    function activate(index, moveFocus) {
+      steps.forEach(function (step, i) {
+        var active = i === index;
+        step.classList.toggle("is-active", active);
+        buttons[i].setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      // El número del sello indica el apartado seleccionado (no uno fijo).
+      badge.textContent = String(index + 1).padStart(2, "0");
+      if (moveFocus) buttons[index].focus();
+    }
+
+    steps.forEach(function (step, index) {
+      var heading = step.querySelector(".bc-acciona__check-title");
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "bc-acciona__check-select";
+      button.setAttribute("aria-label", "Seleccionar clave " + (index + 1) + ": " + (heading ? heading.textContent.trim() : ""));
+      button.setAttribute("aria-pressed", "false");
+      step.insertBefore(button, step.firstChild);
+      step.setAttribute("data-proof-enhanced", "true");
+      buttons.push(button);
+
+      button.addEventListener("click", function () {
+        activate(index, false);
+      });
+      button.addEventListener("keydown", function (event) {
+        var next = index;
+        if (event.key === "ArrowDown" || event.key === "ArrowRight") next = (index + 1) % steps.length;
+        else if (event.key === "ArrowUp" || event.key === "ArrowLeft") next = (index + steps.length - 1) % steps.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = steps.length - 1;
+        else return;
+        event.preventDefault();
+        activate(next, true);
+      });
+    });
+
+    proof.setAttribute("data-bc-proof-ready", "1");
+    activate(0, false);
+  }
+
   function mountNavOffset(root) {
     var bar = root.querySelector(".bc-acciona__nav");
     if (!bar || bar.getAttribute("data-bc-acciona-pin") === "1") return;
@@ -103,6 +155,7 @@
     if (!root || root.getAttribute("data-bc-acciona-init") === "true") return;
     root.setAttribute("data-bc-acciona-init", "true");
     mountVideo(root);
+    mountProof(root);
     mountNavOffset(root);
   }
 
