@@ -457,27 +457,6 @@ body:has(> .bc-acciona) {
   margin-inline: auto;
 }
 
-.bc-acciona__proof-badge {
-  position: absolute;
-  right: 4%;
-  bottom: 6%;
-  width: 144px;
-  height: 52px;
-  margin: 0;
-  display: grid;
-  place-items: center;
-  border: 2px solid var(--acciona-white-color);
-  border-radius: 4px;
-  background-color: var(--acciona-accent-color);
-  color: var(--acciona-white-color);
-  font-size: 0.77rem;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: 0.055em;
-  text-transform: uppercase;
-  transform: rotate(-8deg);
-}
-
 .bc-acciona__checks {
   display: flex;
   flex-direction: column;
@@ -493,8 +472,24 @@ body:has(> .bc-acciona) {
   gap: 8px 16px;
   align-items: start;
   padding: 16px 0 16px 14px;
-  border-left: 3px solid var(--acciona-accent-color);
+  border-left: 3px solid var(--acciona-line-gray-color);
   border-bottom: 1px solid var(--acciona-line-gray-color);
+  cursor: pointer;
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.bc-acciona__check:hover {
+  background-color: #faf9f7;
+}
+
+.bc-acciona__check:has(.bc-acciona__check-input:checked) {
+  border-left-color: var(--acciona-accent-color);
+  background-color: #f7f5f0;
+}
+
+.bc-acciona__check:focus-within {
+  outline: 2px solid var(--acciona-accent-color);
+  outline-offset: -2px;
 }
 
 .bc-acciona__check:last-child {
@@ -538,6 +533,52 @@ body:has(> .bc-acciona) {
   font-weight: 400;
   line-height: 1.45;
 }
+
+/* Checklist editorial: la marca pertenece a cada título, no al edificio. */
+.bc-acciona__check-label {
+  cursor: pointer;
+}
+
+.bc-acciona__check-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.bc-acciona__check-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  margin-left: 10px;
+  vertical-align: middle;
+  border: 2px solid #bcbfb8;
+  border-radius: 3px;
+  background-color: transparent;
+  color: transparent;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1;
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+.bc-acciona__check-input:checked + .bc-acciona__check-icon {
+  border-color: var(--acciona-accent-color);
+  background-color: var(--acciona-accent-color);
+  color: var(--acciona-white-color);
+}
+
+.bc-acciona__check-input:focus-visible + .bc-acciona__check-icon {
+  outline: 3px solid var(--acciona-accent-color);
+  outline-offset: 3px;
+}
+
+
 
 .bc-acciona__photos {
   display: grid;
@@ -753,90 +794,35 @@ body:has(> .bc-acciona) {
     border-radius: 12px;
   }
 
-  .bc-acciona__proof-badge {
-    width: 118px;
-    height: 42px;
-    font-size: 0.63rem;
-  }
-
   .bc-acciona__check {
     gap: 8px 12px;
     padding-left: 12px;
   }
 }
 
-/* Secuencia editorial en scroll: panel -> cuatro criterios -> sello final.
-   Sin JS o con movimiento reducido, la guía permanece completa y legible. */
+/* Revelado editorial sutil del edificio; cada check aparece solo por acción del lector. */
 @media (prefers-reduced-motion: no-preference) {
-  .bc-acciona__proof[data-proof-motion="ready"] .bc-acciona__proof-badge {
-    opacity: 0;
-  }
-
-  .bc-acciona__proof[data-proof-motion="ready"] .bc-acciona__check {
-    position: relative;
-    border-left-color: var(--acciona-line-gray-color);
-  }
-
-  .bc-acciona__proof[data-proof-motion="ready"] .bc-acciona__check::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: -3px;
-    width: 3px;
-    background-color: var(--acciona-accent-color);
-    transform: scaleY(0);
-    transform-origin: top;
-  }
-
   .bc-acciona__proof.is-animated .bc-acciona__proof-panel {
     animation: accionaProofPanelIn 450ms ease-out both;
   }
-
   .bc-acciona__proof.is-animated .bc-acciona__building {
     animation: accionaProofBuildingIn 520ms ease-out 200ms both;
   }
-
-  .bc-acciona__proof.is-animated .bc-acciona__check {
-    animation: accionaProofStepIn 420ms ease-out both;
-  }
-
-  .bc-acciona__proof.is-animated .bc-acciona__check::before {
-    animation: accionaProofLineIn 390ms ease-out both;
-  }
-
-  .bc-acciona__proof.is-animated .bc-acciona__check:nth-child(1),
-  .bc-acciona__proof.is-animated .bc-acciona__check:nth-child(1)::before { animation-delay: 400ms; }
-  .bc-acciona__proof.is-animated .bc-acciona__check:nth-child(2),
-  .bc-acciona__proof.is-animated .bc-acciona__check:nth-child(2)::before { animation-delay: 700ms; }
-  .bc-acciona__proof.is-animated .bc-acciona__check:nth-child(3),
-  .bc-acciona__proof.is-animated .bc-acciona__check:nth-child(3)::before { animation-delay: 1000ms; }
-  .bc-acciona__proof.is-animated .bc-acciona__check:nth-child(4),
-  .bc-acciona__proof.is-animated .bc-acciona__check:nth-child(4)::before { animation-delay: 1300ms; }
-
-  .bc-acciona__proof.is-animated .bc-acciona__proof-badge {
-    animation: accionaProofSealIn 450ms cubic-bezier(.2,.75,.25,1) 1830ms both;
+  .bc-acciona__check-input:checked + .bc-acciona__check-icon {
+    animation: accionaProofTick 240ms cubic-bezier(.2,.8,.25,1) both;
   }
 
   @keyframes accionaProofPanelIn {
-    from { opacity: .75; transform: translateY(8px); }
+    from { opacity: .8; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
   }
   @keyframes accionaProofBuildingIn {
-    from { opacity: .55; transform: translateY(10px); }
+    from { opacity: .7; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  @keyframes accionaProofStepIn {
-    from { opacity: .65; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes accionaProofLineIn {
-    from { transform: scaleY(0); }
-    to { transform: scaleY(1); }
-  }
-  @keyframes accionaProofSealIn {
-    from { opacity: 0; transform: translateY(8px) scale(.92) rotate(-8deg); }
-    to { opacity: 1; transform: translateY(0) scale(1) rotate(-8deg); }
+  @keyframes accionaProofTick {
+    from { transform: scale(.85); }
+    to { transform: scale(1); }
   }
 }
 
