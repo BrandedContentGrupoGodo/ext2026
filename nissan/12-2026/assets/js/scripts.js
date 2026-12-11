@@ -335,8 +335,9 @@
       kickerEl.textContent = btn.getAttribute("data-bc-nis-kicker") || "";
       textEl.textContent = btn.getAttribute("data-bc-nis-desc") || "";
       if (halo) {
-        var hx = btn.getAttribute("data-bc-nis-halo-x");
-        var hy = btn.getAttribute("data-bc-nis-halo-y");
+        var narrow = window.matchMedia("(max-width: 599px)").matches;
+        var hx = btn.getAttribute(narrow ? "data-bc-nis-mobile-x" : "data-bc-nis-halo-x");
+        var hy = btn.getAttribute(narrow ? "data-bc-nis-mobile-y" : "data-bc-nis-halo-y");
         if (hx && hy) {
           halo.style.left = hx + "%";
           halo.style.top = hy + "%";
@@ -347,6 +348,13 @@
 
     var active = block.querySelector('.bc-nis-piece-btn[aria-pressed="true"]') || buttons[1] || buttons[0];
     activate(active);
+    var pieceMq = window.matchMedia("(max-width: 599px)");
+    var onPieceMq = function () {
+      var current = block.querySelector('.bc-nis-piece-btn[aria-pressed="true"]') || active;
+      activate(current);
+    };
+    if (pieceMq.addEventListener) pieceMq.addEventListener("change", onPieceMq);
+    else if (pieceMq.addListener) pieceMq.addListener(onPieceMq);
 
     block.addEventListener("click", function (e) {
       var btn = e.target.closest(".bc-nis-piece-btn");
@@ -373,14 +381,38 @@
     });
   }
 
+  function bcNisYoutubeId(raw) {
+    var value = String(raw || "")
+      .replace(/^\s+|\s+$/g, "")
+      .replace(/^["“”'«»]+|["“”'«»]+$/g, "")
+      .replace(/^\s+|\s+$/g, "");
+    if (value === "[ID_YOUTUBE]") value = "";
+    if (!value || value === "PRUEBA") return value;
+    var found = "";
+    var patterns = [
+      /youtu\.be\/([\w-]{11})/i,
+      /[?&]v=([\w-]{11})/i,
+      /\/(?:shorts|embed|live|v)\/([\w-]{11})/i
+    ];
+    for (var i = 0; i < patterns.length; i++) {
+      var match = value.match(patterns[i]);
+      if (match) { found = match[1]; break; }
+    }
+    if (!found && /^[\w-]{11}$/.test(value)) found = value;
+    if (!/^[\w-]{11}$/.test(found)) {
+      console.warn("bc-nis: URL de YouTube no válida");
+      return "";
+    }
+    return found;
+  }
+
   function bcNisMedia(root) {
     var cfg = document.querySelector(".bc-nis-config");
-    var id = cfg ? (cfg.getAttribute("data-youtube-id") || "").trim() : "";
-    var dur = cfg ? (cfg.getAttribute("data-duracion") || "").trim() : "";
-    if (id === "[ID_YOUTUBE]") id = "";
+    var id = bcNisYoutubeId(cfg ? cfg.getAttribute("data-youtube-id") : "");
+    var dur = cfg ? (cfg.getAttribute("data-duracion") || "").replace(/^\s+|\s+$/g, "") : "";
     if (dur === "[duración]") dur = "";
     var preview = id === "PRUEBA";
-    var valid = !preview && /^[\w-]{6,}$/.test(id);
+    var valid = !preview && /^[\w-]{11}$/.test(id);
 
     var video = root.querySelector(".bc-nis-video");
     var nav = root.querySelector("[data-bc-nis-video-nav]");
@@ -391,7 +423,9 @@
         video.hidden = true;
         video.setAttribute("aria-hidden", "true");
         if (nav) nav.hidden = true;
-        if (yt) yt.hidden = true;
+        if (yt && yt.parentNode) yt.parentNode.removeChild(yt);
+        var liveHidden = video.querySelector(".bc-nis-video-live");
+        if (liveHidden && liveHidden.parentNode) liveHidden.parentNode.removeChild(liveHidden);
         dropVideoObject();
       } else {
         video.hidden = false;
@@ -402,14 +436,19 @@
           if (valid) {
             yt.hidden = false;
             yt.setAttribute("href", "https://www.youtube.com/watch?v=" + id);
-          } else {
-            yt.hidden = true;
-            yt.removeAttribute("href");
+          } else if (yt.parentNode) {
+            yt.parentNode.removeChild(yt);
           }
         }
         var cap = video.querySelector("figcaption");
-        if (cap && cap.textContent.indexOf("[duración]") !== -1) {
-          cap.textContent = dur ? cap.textContent.replace("[duración]", dur) : cap.textContent.replace(" · [duración]", "");
+        if (cap) {
+          var durSpan = cap.querySelector(".bc-nis-video-dur");
+          if (durSpan) {
+            if (dur) durSpan.textContent = " · " + dur;
+            else if (durSpan.parentNode) durSpan.parentNode.removeChild(durSpan);
+          }
+          var live = cap.querySelector(".bc-nis-video-live");
+          if (live && !valid && live.parentNode) live.parentNode.removeChild(live);
         }
         var barP = video.querySelector(".bc-nis-video-bar p");
         if (barP && dur && barP.getAttribute("data-bc-nis-dur") !== "1") {
@@ -454,6 +493,7 @@
     if (img && img.getAttribute("src")) {
       try { thumb = new URL(img.getAttribute("src"), document.baseURI).href; } catch (e) { thumb = img.getAttribute("src"); }
     }
+    if (!thumb) thumb = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
     var time = root.querySelector(".bc-nis-byline time");
     var upload = (time && time.getAttribute("datetime")) || new Date().toISOString().slice(0, 10);
     var lead = root.querySelector(".bc-nis-lead");
@@ -483,7 +523,7 @@
       var id = (frame.getAttribute("data-bc-nis-video") || "").trim();
       var btn = frame.querySelector(".bc-nis-play");
       var preview = id === "PRUEBA";
-      if (!btn || (!preview && !/^[\w-]{6,}$/.test(id))) return;
+      if (!btn || (!preview && !/^[\w-]{11}$/.test(id))) return;
       btn.removeAttribute("aria-disabled");
       btn.addEventListener("click", function () {
         if (frame.querySelector("iframe") || frame.querySelector(".bc-nis-video-note")) return;

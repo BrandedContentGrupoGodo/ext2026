@@ -247,7 +247,7 @@
   text-shadow: var(--bc-nis-shadow);
 }
 
-.bc-nis-hero-title {
+.bc-nis .bc-nis-hero-title {
   font-family: var(--bc-nis-serif);
   font-weight: 600;
   font-size: clamp(48px, 10vw, 99px);
@@ -267,7 +267,7 @@
     0 4px 24px rgba(6, 10, 18, 0.5);
 }
 
-.bc-nis-hero-sub {
+.bc-nis .bc-nis-hero-sub {
   max-width: 620px;
   margin: 0 0 32px;
   font-family: var(--bc-nis-serif);
@@ -670,6 +670,12 @@
   padding: 0;
   list-style: none;
 }
+
+.bc-nis-piece-btn:nth-child(1) { left: 13.4%; top: 38%; }
+.bc-nis-piece-btn:nth-child(2) { left: 42.7%; top: 38.6%; }
+.bc-nis-piece-btn:nth-child(3) { left: 27.1%; top: 65.6%; }
+.bc-nis-piece-btn:nth-child(4) { left: 14.1%; top: 87.9%; }
+.bc-nis-piece-btn:nth-child(5) { left: 41.6%; top: 87.3%; }
 
 .bc-nis-piece-btn {
   position: absolute;
@@ -1760,26 +1766,64 @@
   .bc-nis-hero:not(.is-chapter) { min-height: 0; }
 
   .bc-nis-hero.is-chapter { min-height: 0; }
+
+  .bc-nis-chapters-block { margin-top: 40px; }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 599px) {
+  .bc-nis-tech { padding-left: 0; padding-right: 0; }
+
+  .bc-nis-tech-intro,
+  .bc-nis-tech-ficha,
+  .bc-nis-tech-hint { padding-left: 20px; padding-right: 20px; }
+
+  .bc-nis-tech-stage {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    aspect-ratio: 957 / 756;
+  }
+
+  .bc-nis-tech-visual picture,
+  .bc-nis-tech-visual img {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
   .bc-nis-piece-btn {
-    width: 26px;
-    height: 26px;
-    padding: 0;
+    width: 44px;
+    height: 44px;
+    padding: 6px;
     gap: 0;
     justify-content: center;
+    transform: translate(-50%, -50%);
+    background: transparent;
+    border-color: transparent;
+  }
+
+  .bc-nis-piece-btn[aria-pressed="true"] {
+    background: transparent;
+    border-color: transparent;
   }
 
   .bc-nis-piece-btn .bc-nis-piece-name { display: none; }
 
-  .bc-nis-piece-num { width: 26px; height: 26px; }
+  .bc-nis-piece-num { width: 32px; height: 32px; font-size: 14px; }
 
-  .bc-nis-tech-halo { width: 56px; height: 56px; }
+  .bc-nis-piece-btn:nth-child(1) { left: 21.8%; top: 30.9%; }
+  .bc-nis-piece-btn:nth-child(2) { left: 73%; top: 28%; }
+  .bc-nis-piece-btn:nth-child(3) { left: 47.5%; top: 59%; }
+  .bc-nis-piece-btn:nth-child(4) { left: 19.6%; top: 83%; }
+  .bc-nis-piece-btn:nth-child(5) { left: 74.3%; top: 80.1%; }
+
+  .bc-nis-tech-halo { width: 64px; height: 64px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .bc-nis-tech-halo { transition: none; }
+}
+
+@media (max-width: 1000px) and (min-width: 801px) {
+  .bc-nis-chapters { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 800px) {
@@ -1787,6 +1831,15 @@
 }
 
 @media (max-width: 767px) {
+  .bc-nis-hero:not(.is-chapter)::after {
+    background: linear-gradient(180deg, rgba(6, 10, 18, 0.8) 0%, rgba(6, 10, 18, 0.74) 50%, rgba(6, 10, 18, 0.36) 74%, rgba(6, 10, 18, 0.12) 100%);
+  }
+
+  .bc-nis .bc-nis-hero-title {
+    font-size: clamp(44px, 11.6vw, 99px);
+    max-width: calc(100vw - 48px);
+  }
+
   .bc-nis { font-size: 18px; line-height: 30px; }
 
   .bc-nis h2 { font-size: 28px; line-height: 34px; }
