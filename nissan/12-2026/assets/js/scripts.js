@@ -1,0 +1,555 @@
+/* Mar de Ardora · Nissan e-POWER. El texto ya está en el HTML. */
+(function () {
+  function boot() {
+    var roots = document.querySelectorAll(".bc-nis");
+    Array.prototype.forEach.call(roots, function (root) {
+      if (root.getAttribute("data-bc-nis-init") === "1") return;
+      root.setAttribute("data-bc-nis-init", "1");
+      var bar = root.querySelector(".bc-nis-index");
+      if (bar) bcNisPinBar(root, bar);
+      bcNisIndex(root);
+      bcNisSpy(root);
+      bcNisTrail(root);
+      bcNisMedia(root);
+      bcNisRoute(root);
+      bcNisTechExploded(root);
+      bcNisVideo(root);
+      bcNisAnchors(root);
+      bcNisReveal(root);
+    });
+  }
+
+  /* Mide lo que tapa arriba (cabecera de LV u otro medio) y lo guarda en --bc-nis-lv-h.
+     En escritorio el índice va al lado y no suma altura; en móvil sí. */
+  function bcNisPinBar(root, bar) {
+    if (!bar || bar.getAttribute("data-bc-nis-pin") === "1") return;
+    bar.setAttribute("data-bc-nis-pin", "1");
+    var last = "", raf = 0, idle = 0;
+    var narrow = window.matchMedia("(max-width: 1099px)");
+    function topCover() {
+      var x = Math.round(window.innerWidth / 2), off = 0;
+      for (var step = 0; step < 4; step++) {
+        var next = 0;
+        document.elementsFromPoint(x, Math.min(off + 1, window.innerHeight - 1)).forEach(function (el) {
+          if (root.contains(el)) return;
+          var cs;
+          try { cs = getComputedStyle(el); } catch (e) { return; }
+          if (cs.position !== "fixed" && cs.position !== "sticky") return;
+          if (cs.visibility === "hidden" || cs.display === "none" || Number(cs.opacity) === 0) return;
+          var r = el.getBoundingClientRect();
+          if (r.width < window.innerWidth * 0.5 || r.height < 16 || r.height > 180) return;
+          if (r.top > off + 8 || r.bottom <= off + 0.5) return;
+          if (r.bottom > next) next = r.bottom;
+        });
+        if (next <= off + 0.5) break;
+        off = next;
+      }
+      return Math.round(off);
+    }
+    function measure() {
+      raf = 0;
+      var barH = narrow.matches ? bar.offsetHeight : 0;
+      root.style.setProperty("--bc-nis-bar-h", barH + "px");
+      var v = topCover() + "px";
+      if (v === last) return;
+      last = v;
+      root.style.setProperty("--bc-nis-lv-h", v);
+    }
+    function request() {
+      if (!raf) raf = window.requestAnimationFrame(measure);
+      window.clearTimeout(idle);
+      idle = window.setTimeout(measure, 200);
+    }
+    measure();
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request);
+    if (narrow.addEventListener) narrow.addEventListener("change", request);
+    var lv = document.querySelector(".main-header");
+    if (lv) {
+      if (window.MutationObserver) {
+        new MutationObserver(request).observe(lv, { attributes: true, attributeFilter: ["class", "style"] });
+      }
+      lv.addEventListener("transitionend", request);
+    }
+  }
+
+  function bcNisIndex(root) {
+    var details = root.querySelector(".bc-nis-index-details");
+    if (!details) return;
+    var summary = details.querySelector("summary");
+    var mq = window.matchMedia("(max-width: 1099px)");
+    function apply() {
+      if (!summary) return;
+      if (mq.matches) {
+        summary.removeAttribute("tabindex");
+        if (details.getAttribute("data-bc-nis-user") !== "1") details.removeAttribute("open");
+      } else {
+        summary.setAttribute("tabindex", "-1");
+        details.setAttribute("open", "");
+      }
+    }
+    if (summary) {
+      summary.addEventListener("click", function () {
+        details.setAttribute("data-bc-nis-user", "1");
+      });
+    }
+    apply();
+    if (mq.addEventListener) {
+      mq.addEventListener("change", function () {
+        details.removeAttribute("data-bc-nis-user");
+        apply();
+      });
+    }
+  }
+
+  function bcNisSpy(root) {
+    var nav = root.querySelector(".bc-nis-index");
+    if (!nav || !("IntersectionObserver" in window)) return;
+    var links = Array.prototype.slice.call(nav.querySelectorAll("a[href^='#']"));
+    var sections = links.map(function (a) {
+      return document.getElementById(a.getAttribute("href").slice(1));
+    }).filter(Boolean);
+    if (!sections.length) return;
+    var raf = 0;
+    function mark() {
+      raf = 0;
+      var line = 12;
+      var cs = getComputedStyle(root);
+      line += parseFloat(cs.getPropertyValue("--bc-nis-lv-h")) || 0;
+      line += parseFloat(cs.getPropertyValue("--bc-nis-bar-h")) || 0;
+      var current = null;
+      sections.forEach(function (section) {
+        if (section.getBoundingClientRect().top <= line) current = section;
+      });
+      links.forEach(function (a) {
+        var on = current && a.getAttribute("href") === "#" + current.id;
+        if (on) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+    }
+    function request() {
+      if (!raf) raf = window.requestAnimationFrame(mark);
+    }
+    mark();
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request);
+  }
+
+  function bcNisTrail(root) {
+    var canvas = root.querySelector(".bc-nis-trail");
+    if (!canvas || canvas.getAttribute("data-bc-nis-trail-init") === "1") return;
+    canvas.setAttribute("data-bc-nis-trail-init", "1");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var host = canvas.parentElement;
+    if (!host) return;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    var faint = canvas.getAttribute("data-bc-nis-trail") === "tenue";
+    var coarse = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+    var parts = [];
+    var max = 40;
+    var running = false;
+    var dpr = 1;
+
+    function resize() {
+      var r = canvas.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.round(r.width * dpr));
+      canvas.height = Math.max(1, Math.round(r.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    function point(e) {
+      var rect = canvas.getBoundingClientRect();
+      var x = e.clientX - rect.left;
+      var y = e.clientY - rect.top;
+      if (x < 0 || y < 0 || x > rect.width || y > rect.height) return null;
+      return { x: x, y: y };
+    }
+
+    function spawn(x, y, n, spread) {
+      var i;
+      for (i = 0; i < n; i++) {
+        if (parts.length >= max) parts.shift();
+        var a = Math.random() * Math.PI * 2;
+        var v = spread * (0.35 + Math.random());
+        parts.push({
+          x: x,
+          y: y,
+          vx: Math.cos(a) * v,
+          vy: Math.sin(a) * v,
+          life: 1,
+          decay: faint ? 0.028 + Math.random() * 0.02 : 0.014 + Math.random() * 0.012,
+          r: (faint ? 1.1 : 1.6) + Math.random() * (faint ? 1.1 : 1.8)
+        });
+      }
+    }
+
+    function frame() {
+      var w = canvas.clientWidth;
+      var h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+      var i;
+      for (i = parts.length - 1; i >= 0; i--) {
+        var p = parts[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.98;
+        p.vy *= 0.98;
+        p.life -= p.decay;
+        if (p.life <= 0) {
+          parts.splice(i, 1);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.fillStyle = "rgba(70,240,224," + (p.life * (faint ? 0.4 : 0.72)).toFixed(3) + ")";
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (parts.length) window.requestAnimationFrame(frame);
+      else running = false;
+    }
+
+    function kick() {
+      if (!running) {
+        running = true;
+        window.requestAnimationFrame(frame);
+      }
+    }
+
+    if (coarse) {
+      host.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "mouse") return;
+        var p = point(e);
+        if (!p) return;
+        spawn(p.x, p.y, faint ? 8 : 14, faint ? 1.1 : 1.7);
+        kick();
+      });
+      return;
+    }
+
+    host.addEventListener("pointermove", function (e) {
+      if (e.pointerType && e.pointerType !== "mouse") return;
+      var p = point(e);
+      if (!p) return;
+      spawn(p.x, p.y, faint ? 1 : 2, faint ? 0.35 : 0.65);
+      kick();
+    });
+  }
+
+  /* Lee el bloque .bc-nis-config. Sin ID no hay vídeo, ni índice, ni VideoObject. */
+  function bcNisRoute(root) {
+    var map = root.querySelector(".bc-nis-map");
+    if (!map || map.getAttribute("data-bc-nis-route") === "1") return;
+    map.setAttribute("data-bc-nis-route", "1");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var draw = map.querySelector(".bc-nis-route-draw");
+    if (!reduce && draw && typeof draw.getTotalLength === "function") {
+      var len = draw.getTotalLength();
+      if (len > 0) {
+        draw.setAttribute("stroke-dasharray", String(len));
+        draw.setAttribute("stroke-dashoffset", String(len));
+        map._bcNisLen = len;
+        map._bcNisDraw = draw;
+        map.classList.add("is-motion");
+      }
+    }
+    function formatEs(n, decimals) {
+      var neg = n < 0;
+      var s = Math.abs(n).toFixed(decimals);
+      var bits = s.split(".");
+      bits[0] = bits[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      return (neg ? "-" : "") + bits[0] + (decimals ? "," + bits[1] : "");
+    }
+    function count() {
+      if (reduce) return;
+      root.querySelectorAll("[data-bc-nis-count]").forEach(function (el) {
+        if (el.getAttribute("data-bc-nis-counted") === "1") return;
+        el.setAttribute("data-bc-nis-counted", "1");
+        var target = parseFloat(el.getAttribute("data-bc-nis-count"));
+        var decimals = parseInt(el.getAttribute("data-bc-nis-decimals") || "0", 10);
+        var prefix = el.getAttribute("data-bc-nis-prefix") || "";
+        var suffix = el.getAttribute("data-bc-nis-suffix") || "";
+        var t0 = window.performance ? performance.now() : Date.now();
+        function frame(now) {
+          var p = Math.min(1, ((now || Date.now()) - t0) / 1200);
+          var e = 1 - Math.pow(1 - p, 3);
+          el.textContent = prefix + formatEs(target * e, decimals) + suffix;
+          if (p < 1) window.requestAnimationFrame(frame);
+          else el.textContent = prefix + formatEs(target, decimals) + suffix;
+        }
+        window.requestAnimationFrame(frame);
+      });
+    }
+    function play() {
+      map.classList.add("is-in");
+      var line = map._bcNisDraw;
+      var len = map._bcNisLen;
+      if (line && len) {
+        var t0 = window.performance ? performance.now() : Date.now();
+        function step(now) {
+          var p = Math.min(1, ((now || Date.now()) - t0) / 1600);
+          var e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+          line.setAttribute("stroke-dashoffset", String(len * (1 - e)));
+          if (p < 1) window.requestAnimationFrame(step);
+        }
+        window.requestAnimationFrame(step);
+      }
+      count();
+    }
+    if (reduce || !("IntersectionObserver" in window)) {
+      if (draw) draw.setAttribute("stroke-dashoffset", "0");
+      map.classList.remove("is-motion");
+      return;
+    }
+    var io;
+    try {
+      io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          play();
+          io.disconnect();
+        });
+      }, { threshold: 0.35 });
+    } catch (e) { return; }
+    io.observe(map);
+  }
+
+  function bcNisTechExploded(root) {
+    var block = root.querySelector("[data-bc-nis-exploded]");
+    if (!block || block.getAttribute("data-bc-nis-tech-init") === "1") return;
+    block.setAttribute("data-bc-nis-tech-init", "1");
+    var buttons = block.querySelectorAll(".bc-nis-piece-btn");
+    var halo = block.querySelector(".bc-nis-tech-halo");
+    var ficha = block.querySelector(".bc-nis-tech-ficha");
+    var kickerEl = ficha && ficha.querySelector(".bc-nis-tech-ficha-kicker");
+    var textEl = ficha && ficha.querySelector(".bc-nis-tech-ficha-text");
+    if (!buttons.length || !ficha || !kickerEl || !textEl) return;
+
+    function activate(btn) {
+      Array.prototype.forEach.call(buttons, function (b) {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      kickerEl.textContent = btn.getAttribute("data-bc-nis-kicker") || "";
+      textEl.textContent = btn.getAttribute("data-bc-nis-desc") || "";
+      if (halo) {
+        var hx = btn.getAttribute("data-bc-nis-halo-x");
+        var hy = btn.getAttribute("data-bc-nis-halo-y");
+        if (hx && hy) {
+          halo.style.left = hx + "%";
+          halo.style.top = hy + "%";
+          halo.classList.add("is-on");
+        }
+      }
+    }
+
+    var active = block.querySelector('.bc-nis-piece-btn[aria-pressed="true"]') || buttons[1] || buttons[0];
+    activate(active);
+
+    block.addEventListener("click", function (e) {
+      var btn = e.target.closest(".bc-nis-piece-btn");
+      if (!btn || !block.contains(btn)) return;
+      activate(btn);
+    });
+
+    block.addEventListener("keydown", function (e) {
+      var btn = e.target.closest(".bc-nis-piece-btn");
+      if (!btn || !block.contains(btn)) return;
+      var list = Array.prototype.slice.call(buttons);
+      var i = list.indexOf(btn);
+      if (i < 0) return;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        e.preventDefault();
+        list[(i + 1) % list.length].focus();
+        activate(list[(i + 1) % list.length]);
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        var j = (i - 1 + list.length) % list.length;
+        list[j].focus();
+        activate(list[j]);
+      }
+    });
+  }
+
+  function bcNisMedia(root) {
+    var cfg = document.querySelector(".bc-nis-config");
+    var id = cfg ? (cfg.getAttribute("data-youtube-id") || "").trim() : "";
+    var dur = cfg ? (cfg.getAttribute("data-duracion") || "").trim() : "";
+    if (id === "[ID_YOUTUBE]") id = "";
+    if (dur === "[duración]") dur = "";
+    var preview = id === "PRUEBA";
+    var valid = !preview && /^[\w-]{6,}$/.test(id);
+
+    var video = root.querySelector(".bc-nis-video");
+    var nav = root.querySelector("[data-bc-nis-video-nav]");
+    if (video) {
+      var frame = video.querySelector("[data-bc-nis-video]");
+      var yt = video.querySelector(".bc-nis-video-bar a");
+      if (!valid && !preview) {
+        video.hidden = true;
+        video.setAttribute("aria-hidden", "true");
+        if (nav) nav.hidden = true;
+        if (yt) yt.hidden = true;
+        dropVideoObject();
+      } else {
+        video.hidden = false;
+        video.removeAttribute("aria-hidden");
+        if (nav) nav.hidden = false;
+        if (frame) frame.setAttribute("data-bc-nis-video", preview ? "PRUEBA" : id);
+        if (yt) {
+          if (valid) {
+            yt.hidden = false;
+            yt.setAttribute("href", "https://www.youtube.com/watch?v=" + id);
+          } else {
+            yt.hidden = true;
+            yt.removeAttribute("href");
+          }
+        }
+        var cap = video.querySelector("figcaption");
+        if (cap && cap.textContent.indexOf("[duración]") !== -1) {
+          cap.textContent = dur ? cap.textContent.replace("[duración]", dur) : cap.textContent.replace(" · [duración]", "");
+        }
+        var barP = video.querySelector(".bc-nis-video-bar p");
+        if (barP && dur && barP.getAttribute("data-bc-nis-dur") !== "1") {
+          barP.appendChild(document.createTextNode(" · " + dur));
+          barP.setAttribute("data-bc-nis-dur", "1");
+        }
+        if (valid) injectVideoObject(root, video, id, dur);
+        else dropVideoObject();
+      }
+    }
+
+    var meta = root.querySelector("[data-bc-nis-card-duracion]");
+    if (meta) {
+      if (!dur) meta.hidden = true;
+      else {
+        meta.hidden = false;
+        meta.textContent = "Vídeo · " + dur;
+      }
+    }
+  }
+
+  function dropVideoObject() {
+    document.querySelectorAll('script[type="application/ld+json"]').forEach(function (s) {
+      if (s.getAttribute("data-bc-nis-videoobject") === "1" || /"@type"\s*:\s*"VideoObject"/.test(s.textContent)) {
+        if (s.parentNode) s.parentNode.removeChild(s);
+      }
+    });
+  }
+
+  function isoDuration(d) {
+    var p = String(d).split(":");
+    var n = p.map(function (x) { return parseInt(x, 10) || 0; });
+    if (p.length === 2) return "PT" + n[0] + "M" + n[1] + "S";
+    if (p.length === 3) return "PT" + n[0] + "H" + n[1] + "M" + n[2] + "S";
+    return "";
+  }
+
+  function injectVideoObject(root, video, id, dur) {
+    dropVideoObject();
+    var img = video.querySelector("img");
+    var thumb = "";
+    if (img && img.getAttribute("src")) {
+      try { thumb = new URL(img.getAttribute("src"), document.baseURI).href; } catch (e) { thumb = img.getAttribute("src"); }
+    }
+    var time = root.querySelector(".bc-nis-byline time");
+    var upload = (time && time.getAttribute("datetime")) || new Date().toISOString().slice(0, 10);
+    var lead = root.querySelector(".bc-nis-lead");
+    var desc = lead ? lead.textContent.replace(/\s+/g, " ").trim() : "";
+    var data = {
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      "name": "Mar de Ardora · Capítulo 1: Lo que no vemos",
+      "description": desc,
+      "thumbnailUrl": thumb,
+      "uploadDate": upload,
+      "embedUrl": "https://www.youtube-nocookie.com/embed/" + id
+    };
+    var iso = isoDuration(dur);
+    if (iso) data.duration = iso;
+    var s = document.createElement("script");
+    s.type = "application/ld+json";
+    s.setAttribute("data-bc-nis-videoobject", "1");
+    s.textContent = JSON.stringify(data);
+    document.head.appendChild(s);
+  }
+
+  function bcNisVideo(root) {
+    Array.prototype.forEach.call(root.querySelectorAll("[data-bc-nis-video]"), function (frame) {
+      if (frame.getAttribute("data-bc-nis-video-init") === "1") return;
+      frame.setAttribute("data-bc-nis-video-init", "1");
+      var id = (frame.getAttribute("data-bc-nis-video") || "").trim();
+      var btn = frame.querySelector(".bc-nis-play");
+      var preview = id === "PRUEBA";
+      if (!btn || (!preview && !/^[\w-]{6,}$/.test(id))) return;
+      btn.removeAttribute("aria-disabled");
+      btn.addEventListener("click", function () {
+        if (frame.querySelector("iframe") || frame.querySelector(".bc-nis-video-note")) return;
+        if (preview) {
+          var note = document.createElement("p");
+          note.className = "bc-nis-video-note";
+          note.textContent = "Vídeo en montaje · se publicará con el capítulo";
+          frame.appendChild(note);
+          frame.classList.add("is-note");
+          return;
+        }
+        var iframe = document.createElement("iframe");
+        iframe.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1";
+        iframe.title = "Mar de Ardora · Capítulo 1: Lo que no vemos";
+        iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+        iframe.setAttribute("allowfullscreen", "");
+        iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+        frame.appendChild(iframe);
+        frame.classList.add("is-playing");
+      });
+    });
+  }
+
+  function bcNisAnchors(root) {
+    root.querySelectorAll("a[href^='#']").forEach(function (a) {
+      a.addEventListener("click", function (event) {
+        var id = a.getAttribute("href").slice(1);
+        if (!id) return;
+        var el = document.getElementById(id);
+        if (!el || !root.contains(el)) return;
+        event.preventDefault();
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+        if (history.replaceState) history.replaceState(null, "", "#" + id);
+        var details = root.querySelector(".bc-nis-index-details");
+        if (details && window.matchMedia("(max-width: 1099px)").matches) {
+          details.removeAttribute("open");
+        }
+      });
+    });
+  }
+
+  function bcNisReveal(root) {
+    var nodes = Array.prototype.slice.call(root.querySelectorAll(".bc-nis-reveal"));
+    if (!nodes.length) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    nodes.forEach(function (n) {
+      if (n.getBoundingClientRect().top < window.innerHeight * 0.92) n.classList.add("is-in");
+    });
+    var io;
+    try {
+      io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          en.target.classList.add("is-in");
+          io.unobserve(en.target);
+        });
+      }, { threshold: 0.12 });
+    } catch (e) {
+      nodes.forEach(function (n) { n.classList.add("is-in"); });
+      return;
+    }
+    root.classList.add("is-motion");
+    nodes.forEach(function (n) { io.observe(n); });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
