@@ -1,4 +1,67 @@
 /* Mar de Ardora · Nissan e-POWER. Todo bajo .bc-nis. */
+
+/* La plantilla del medio (sobre todo Mundo Deportivo) centra el texto y puede
+   tocar el tracking. Esto gana a selectores de 2–3 clases. */
+html body .bc-nis.bc-nis,
+html body .bc-nis.bc-nis :is(p, h2, h3, h4, li, dt, dd, figcaption, blockquote, td, th, span, a, summary, details, div, figure) {
+  text-align: left;
+}
+
+html body .bc-nis.bc-nis :is(p, h2, h3, h4) {
+  letter-spacing: normal;
+  text-transform: none;
+  font-style: normal;
+  text-indent: 0;
+}
+
+html body .bc-nis.bc-nis h2 { letter-spacing: -0.3px; }
+
+html body .bc-nis.bc-nis h2.bc-nis-chapters-title {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+html body .bc-nis.bc-nis .bc-nis-cierre,
+html body .bc-nis.bc-nis .bc-nis-cierre :is(h2, p) { text-align: center; }
+
+html body .bc-nis.bc-nis .bc-nis-cierre h2,
+html body .bc-nis.bc-nis .bc-nis-answer h2,
+html body .bc-nis.bc-nis .bc-nis-faq h2,
+html body .bc-nis.bc-nis .bc-nis-tech-intro h3 {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html body .bc-nis.bc-nis .bc-nis-video-note { text-align: center; }
+
+html body .bc-nis.bc-nis .bc-nis-credits-sign { text-align: right; }
+
+html body .bc-nis.bc-nis .bc-nis-compare thead th:not(:first-child) { text-align: center; }
+
+html body .bc-nis.bc-nis p.bc-nis-kicker,
+html body .bc-nis.bc-nis p.bc-nis-seal,
+html body .bc-nis.bc-nis p.bc-nis-tech-ficha-kicker {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+html body .bc-nis.bc-nis p.bc-nis-epigraph { letter-spacing: 0.08em; }
+
+html body .bc-nis.bc-nis p.bc-nis-chapter-title { letter-spacing: -0.5px; }
+
+html body .bc-nis.bc-nis .bc-nis-hero-actions p,
+html body .bc-nis.bc-nis p.bc-nis-more,
+html body .bc-nis.bc-nis p.bc-nis-card-go { letter-spacing: 0.02em; }
+
+html body .bc-nis.bc-nis,
+html body .bc-nis.bc-nis > :last-child,
+html body .bc-nis.bc-nis .bc-nis-credits,
+html body .bc-nis.bc-nis .bc-nis-credits-sign {
+  margin-bottom: 0;
+}
+
+html body .bc-nis.bc-nis { padding-bottom: 0; }
+
 .bc-nis {
   --bc-nis-noche: #060a12;
   --bc-nis-abisal: #0b1a2b;
@@ -106,7 +169,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0;
+  gap: 6px;
   flex-wrap: wrap;
   padding: 16px 26px;
   border-radius: 2px;
@@ -147,7 +210,12 @@
 
 .bc-nis a.bc-nis-btn-ghost span { color: inherit; background: none; }
 
-.bc-nis-btn-arrow { margin-left: 0.15em; }
+.bc-nis a:has(> .bc-nis-btn-label),
+.bc-nis .bc-nis-card-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
 
 .bc-nis-brand {
   display: flex;
@@ -181,6 +249,19 @@
   min-height: 100dvh;
   isolation: isolate;
   color: var(--bc-nis-espuma);
+  background: var(--bc-nis-noche);
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
+/* Mientras se mide, la banda vuelve a su sitio: el 100vw falsea el borde. */
+.bc-nis-hero[data-bc-nis-measuring],
+.bc-nis-cierre[data-bc-nis-measuring],
+.bc-nis-credits[data-bc-nis-measuring],
+.bc-nis-tech-stage[data-bc-nis-measuring] {
+  width: auto;
+  margin-left: 0;
+  margin-right: 0;
 }
 
 .bc-nis-hero-media { position: absolute; inset: 0; z-index: 0; }
@@ -987,6 +1068,8 @@
   padding: 48px 0;
   text-align: center;
   isolation: isolate;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
 }
 
 .bc-nis-cierre-media { position: absolute; inset: 0; z-index: 0; }
@@ -1518,14 +1601,20 @@
 .bc-nis-pager p { margin: 0; font-family: var(--bc-nis-sans); font-weight: 600; font-size: 15px; }
 
 .bc-nis-credits {
+  width: 100vw;
+  margin: 0 0 0 calc(50% - 50vw);
+  padding: 32px 0 48px;
+  background: #060a12;
+  border-top: 1px solid var(--bc-nis-linea);
+}
+
+.bc-nis-credits-inner {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
   gap: 24px 40px;
   width: min(var(--bc-nis-max), calc(100% - 2 * var(--bc-nis-pad)));
   margin: 0 auto;
-  padding: 40px 0;
-  border-top: 1px solid var(--bc-nis-linea);
 }
 
 .bc-nis-credits ul {
@@ -1640,6 +1729,16 @@
     left: calc((var(--bc-nis-frame) - 100vw) / 2 - 380px);
     width: 100vw;
     background: var(--bc-nis-abisal);
+  }
+
+  .bc-nis-stream .bc-nis-band[data-bc-nis-bled],
+  .bc-nis-stream .bc-nis-compare[data-bc-nis-bled] {
+    background: var(--bc-nis-abisal);
+  }
+
+  .bc-nis-stream .bc-nis-band[data-bc-nis-bled]::before,
+  .bc-nis-stream .bc-nis-compare[data-bc-nis-bled]::before {
+    content: none;
   }
 
   .bc-nis-stream .bc-nis-compare {
@@ -1900,9 +1999,11 @@
 
   .bc-nis-compare-cards { display: grid; gap: 14px; }
 
-  .bc-nis-credits { flex-direction: column; align-items: flex-start; }
+  .bc-nis-credits-inner { flex-direction: column; align-items: flex-start; }
 
-  .bc-nis-credits-sign { margin-left: 0; text-align: left; }
+  .bc-nis-credits-sign { margin-left: 0; }
+
+  html body .bc-nis.bc-nis .bc-nis-credits-sign { text-align: left; }
 
   .bc-nis-stop-place { font-size: 14px; }
 

@@ -11,6 +11,7 @@
       bcNisSpy(root);
       bcNisTrail(root);
       bcNisMedia(root);
+      bcNisBleed(root);
       bcNisRoute(root);
       bcNisTechExploded(root);
       bcNisVideo(root);
@@ -70,6 +71,64 @@
         new MutationObserver(request).observe(lv, { attributes: true, attributeFilter: ["class", "style"] });
       }
       lv.addEventListener("transitionend", request);
+    }
+  }
+
+  /* Sangra las bandas hasta el borde de la ventana. El 100vw del CSS solo
+     vale si el padre está centrado; aquí se mide de verdad. */
+  function bcNisBleed(root) {
+    if (!root || root.getAttribute("data-bc-nis-bleed-on") === "1") return;
+    root.setAttribute("data-bc-nis-bleed-on", "1");
+    var raf = 0;
+    var narrow = window.matchMedia("(max-width: 599px)");
+    function apply() {
+      raf = 0;
+      var width = document.documentElement.clientWidth;
+      var bands = root.querySelectorAll("[data-bc-nis-bleed]");
+      var snapshot = [];
+      Array.prototype.forEach.call(bands, function (band) {
+        band.style.marginLeft = "";
+        band.style.marginRight = "";
+        band.style.width = "";
+        band.style.paddingLeft = "";
+        band.style.paddingRight = "";
+        band.setAttribute("data-bc-nis-measuring", "");
+      });
+      Array.prototype.forEach.call(bands, function (band) {
+        var rect = band.getBoundingClientRect();
+        snapshot.push({ band: band, left: rect.left, bandWidth: rect.width });
+      });
+      Array.prototype.forEach.call(snapshot, function (item) {
+        var band = item.band;
+        band.removeAttribute("data-bc-nis-measuring");
+        var stage = band.classList.contains("bc-nis-tech-stage");
+        if (stage && !narrow.matches) {
+          band.removeAttribute("data-bc-nis-bled");
+          return;
+        }
+        var left = item.left;
+        var hold = band.classList.contains("bc-nis-band") || band.classList.contains("bc-nis-compare");
+        band.style.marginLeft = (-left) + "px";
+        band.style.marginRight = "0px";
+        band.style.width = width + "px";
+        if (hold) {
+          band.style.boxSizing = "border-box";
+          band.style.paddingLeft = Math.max(0, left) + "px";
+          band.style.paddingRight = Math.max(0, width - left - item.bandWidth) + "px";
+          band.setAttribute("data-bc-nis-bled", "1");
+        }
+      });
+    }
+    function request() {
+      if (!raf) raf = window.requestAnimationFrame(apply);
+    }
+    apply();
+    window.addEventListener("resize", request);
+    if (window.ResizeObserver) {
+      try { new ResizeObserver(request).observe(root); } catch (e) {}
+    }
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+      document.fonts.ready.then(request);
     }
   }
 
