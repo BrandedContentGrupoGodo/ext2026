@@ -19,20 +19,27 @@
   function bcCorreosPinBar(root, bar) {
     if (!bar || bar.getAttribute("data-bc-correos-pin") === "1") return;
     bar.setAttribute("data-bc-correos-pin", "1");
-    var last = "", raf = 0, idle = 0;
+    var last = "", raf = 0, delays = [];
+    function coveredBottom(el) {
+      if (!el || root.contains(el)) return 0;
+      var cs; try { cs = getComputedStyle(el); } catch (e) { return 0; }
+      if (cs.position !== "fixed" && cs.position !== "sticky") return 0;
+      if (cs.visibility === "hidden" || cs.display === "none" || Number(cs.opacity) === 0) return 0;
+      var r = el.getBoundingClientRect();
+      if (r.width < window.innerWidth * 0.5 || r.height < 16 || r.height > 180) return 0;
+      if (r.top > 8) return 0;
+      return r.bottom;
+    }
     function topCover() {
-      var x = Math.round(window.innerWidth / 2), off = 0;
+      var off = 0;
+      var direct = coveredBottom(document.querySelector(".main-header"));
+      if (direct > off) off = direct;
+      var x = Math.round(window.innerWidth / 2);
       for (var step = 0; step < 4; step++) {
-        var next = 0;
+        var next = off;
         document.elementsFromPoint(x, Math.min(off + 1, window.innerHeight - 1)).forEach(function (el) {
-          if (root.contains(el)) return;
-          var cs; try { cs = getComputedStyle(el); } catch (e) { return; }
-          if (cs.position !== "fixed" && cs.position !== "sticky") return;
-          if (cs.visibility === "hidden" || cs.display === "none" || Number(cs.opacity) === 0) return;
-          var r = el.getBoundingClientRect();
-          if (r.width < window.innerWidth * 0.5 || r.height < 16 || r.height > 180) return;
-          if (r.top > off + 8 || r.bottom <= off + 0.5) return;
-          if (r.bottom > next) next = r.bottom;
+          var bottom = coveredBottom(el);
+          if (bottom > next && el.getBoundingClientRect().bottom > off + 0.5) next = bottom;
         });
         if (next <= off + 0.5) break;
         off = next;
@@ -49,17 +56,30 @@
     }
     function request() {
       if (!raf) raf = window.requestAnimationFrame(measure);
-      window.clearTimeout(idle);
-      idle = window.setTimeout(measure, 200);
+      delays.forEach(function (id) { window.clearTimeout(id); });
+      delays = [120, 320, 640].map(function (ms) {
+        return window.setTimeout(measure, ms);
+      });
     }
-    measure();
-    window.addEventListener("scroll", request, { passive: true });
-    window.addEventListener("resize", request);
-    var lv = document.querySelector(".main-header");
-    if (lv) {
+    function watchHeader() {
+      var lv = document.querySelector(".main-header");
+      if (!lv || lv.getAttribute("data-bc-correos-lv") === "1") return;
+      lv.setAttribute("data-bc-correos-lv", "1");
       if (window.MutationObserver) new MutationObserver(request).observe(lv, { attributes: true, attributeFilter: ["class", "style"] });
       lv.addEventListener("transitionend", request);
+      request();
     }
+    measure();
+    watchHeader();
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request);
+    var tries = 0;
+    var look = window.setInterval(function () {
+      tries += 1;
+      watchHeader();
+      measure();
+      if (tries >= 12) window.clearInterval(look);
+    }, 400);
   }
 
   function bcCorreosProgress(root, bar) {

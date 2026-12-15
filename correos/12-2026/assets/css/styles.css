@@ -87,17 +87,16 @@
 
 .bc-correos-hero-top {
   display: grid;
-  grid-template-columns: minmax(0, 536px) minmax(0, 600px);
-  gap: 64px;
+  grid-template-columns: minmax(0, 0.85fr) minmax(320px, 1.25fr);
+  gap: clamp(28px, 4vw, 64px);
   align-items: center;
-  justify-content: space-between;
 }
 
 .bc-correos-hero-text {
   display: flex;
   flex-direction: column;
   gap: 24px;
-  max-width: 536px;
+  max-width: 36rem;
 }
 
 .bc-correos-kicker {
@@ -136,17 +135,26 @@
 .bc-correos-player {
   position: relative;
   width: 100%;
-  max-width: 600px;
-  justify-self: end;
-  aspect-ratio: 600 / 338;
+  justify-self: stretch;
+  aspect-ratio: 16 / 9;
   background: var(--bc-correos-navy);
   border-radius: 24px;
   overflow: hidden;
 }
 
+.bc-correos img.bc-correos-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+}
+
 .bc-correos-play {
   position: absolute;
   inset: 0;
+  z-index: 1;
   margin: auto;
   width: 96px;
   height: 96px;
@@ -163,6 +171,7 @@
 
 .bc-correos-player-label {
   position: absolute;
+  z-index: 1;
   left: 20px;
   bottom: 20px;
   background: #fff;
@@ -184,7 +193,8 @@
 }
 
 .bc-correos-player.is-playing .bc-correos-play,
-.bc-correos-player.is-playing .bc-correos-player-label { display: none; }
+.bc-correos-player.is-playing .bc-correos-player-label,
+.bc-correos-player.is-playing .bc-correos-poster { display: none; }
 
 .bc-correos-qa { margin-top: 64px; }
 
@@ -666,7 +676,7 @@
   text-decoration: none;
 }
 
-.bc-correos-cta-solid {
+.bc-correos a.bc-correos-cta-solid {
   align-self: center;
   background: var(--bc-correos-navy);
   color: #fff;
@@ -885,8 +895,6 @@
     grid-template-columns: 1fr;
     gap: 28px;
   }
-
-  .bc-correos-player { justify-self: stretch; max-width: none; }
 
   .bc-correos-hero-text { max-width: none; }
 
