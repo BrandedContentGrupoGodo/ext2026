@@ -157,7 +157,6 @@
     });
   }
 
-  /* TODO: cuando haya URL, rellenar data-bc-correos-video del reproductor. */
   function bcCorreosVideo(root) {
     var frame = root.querySelector("[data-bc-correos-video]");
     if (!frame) return;
