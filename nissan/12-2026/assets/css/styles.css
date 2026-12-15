@@ -466,6 +466,24 @@ html body .bc-nis.bc-nis { padding-bottom: 0; }
   color: var(--bc-nis-noche);
 }
 
+.bc-nis-series a.bc-nis-series-num {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--bc-nis-espuma);
+  color: var(--bc-nis-espuma);
+  font-family: var(--bc-nis-sans);
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.bc-nis-series a.bc-nis-series-num:hover { border-color: var(--bc-nis-ardora); color: var(--bc-nis-ardora); }
+
 /* Tarjetas de capítulo */
 .bc-nis-hero-copy {
   display: flex;
@@ -1495,6 +1513,127 @@ html body .bc-nis.bc-nis { padding-bottom: 0; }
 
 .bc-nis-compare-card dd { margin: 2px 0 0; font-family: var(--bc-nis-sans); font-size: 15px; line-height: 1.4; }
 
+/* Capítulo 2 · cuatro tecnologías, perfiles y diésel */
+.bc-nis-techs {
+  max-width: 680px;
+  margin-top: 8px;
+  padding: 28px 0 8px;
+  background: var(--bc-nis-abisal);
+}
+
+.bc-nis-techs table { table-layout: fixed; }
+
+.bc-nis-techs th,
+.bc-nis-techs td {
+  padding: 14px 12px 14px 0;
+  font-size: 15px;
+  line-height: 21px;
+  overflow-wrap: break-word;
+}
+
+.bc-nis-techs thead th {
+  padding: 10px 12px 10px 0;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.04em;
+}
+
+.bc-nis-techs tr.is-epower th,
+.bc-nis-techs tr.is-epower td {
+  background: rgba(70, 240, 224, 0.08);
+  font-weight: 600;
+}
+
+.bc-nis-techs-cards { display: none; }
+
+.bc-nis-techs-card {
+  padding: 16px 16px 8px;
+  border: 1px solid var(--bc-nis-linea);
+  border-radius: 8px;
+  background: rgba(11, 26, 43, 0.65);
+}
+
+.bc-nis-techs-card.is-epower {
+  background: rgba(70, 240, 224, 0.08);
+  border-color: rgba(70, 240, 224, 0.45);
+}
+
+.bc-nis-techs-name {
+  margin: 0 0 10px;
+  font-family: var(--bc-nis-sans);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.bc-nis-techs-card dl { margin: 0; }
+
+.bc-nis-techs-card dt {
+  margin-top: 10px;
+  font-family: var(--bc-nis-sans);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bc-nis-niebla);
+}
+
+.bc-nis-techs-card dd { margin: 2px 0 0; font-family: var(--bc-nis-sans); font-size: 15px; line-height: 1.4; }
+
+.bc-nis-profiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  max-width: 680px;
+  margin: 8px 0 32px;
+  padding: 0;
+  list-style: none;
+}
+
+.bc-nis-profiles article {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  padding: 16px 16px 20px;
+  border: 1px solid var(--bc-nis-linea);
+  border-radius: 8px;
+  background: rgba(11, 26, 43, 0.65);
+}
+
+.bc-nis-profiles li.is-epower article {
+  background: rgba(70, 240, 224, 0.08);
+  border-color: rgba(70, 240, 224, 0.45);
+}
+
+.bc-nis-profile-art { margin: 0; }
+
+.bc-nis-profile-art img { width: 100%; max-width: 200px; height: auto; }
+
+.bc-nis-profiles h3 { margin: 0; font-size: 22px; line-height: 28px; }
+
+.bc-nis-profiles p { margin: 0; font-family: var(--bc-nis-sans); font-size: 15px; line-height: 22px; color: var(--bc-nis-niebla); }
+
+.bc-nis-diesel {
+  max-width: 680px;
+  margin-top: 8px;
+  padding: 28px 24px 12px;
+  border: 1px solid var(--bc-nis-linea);
+  border-radius: 8px;
+  background: var(--bc-nis-abisal);
+}
+
+.bc-nis-diesel h2 { margin: 0 0 16px; font-size: 26px; line-height: 32px; }
+
+.bc-nis-diesel > p { margin: 0 0 20px; }
+
+.bc-nis-diesel th,
+.bc-nis-diesel td { padding: 14px 16px 14px 0; font-size: 16px; line-height: 22px; }
+
+.bc-nis-diesel td:nth-child(2) { color: var(--bc-nis-faro); font-weight: 600; }
+
+.bc-nis-diesel .bc-nis-sources { margin-top: 16px; }
+
 /* FAQ */
 .bc-nis-faq {
   display: grid;
@@ -1713,14 +1852,16 @@ html body .bc-nis.bc-nis { padding-bottom: 0; }
   }
 
   .bc-nis-stream .bc-nis-band,
-  .bc-nis-stream .bc-nis-compare {
+  .bc-nis-stream .bc-nis-compare,
+  .bc-nis-stream .bc-nis-techs {
     position: relative;
     z-index: 1;
     background: transparent;
   }
 
   .bc-nis-stream .bc-nis-band::before,
-  .bc-nis-stream .bc-nis-compare::before {
+  .bc-nis-stream .bc-nis-compare::before,
+  .bc-nis-stream .bc-nis-techs::before {
     content: "";
     position: absolute;
     z-index: -1;
@@ -1732,16 +1873,19 @@ html body .bc-nis.bc-nis { padding-bottom: 0; }
   }
 
   .bc-nis-stream .bc-nis-band[data-bc-nis-bled],
-  .bc-nis-stream .bc-nis-compare[data-bc-nis-bled] {
+  .bc-nis-stream .bc-nis-compare[data-bc-nis-bled],
+  .bc-nis-stream .bc-nis-techs[data-bc-nis-bled] {
     background: var(--bc-nis-abisal);
   }
 
   .bc-nis-stream .bc-nis-band[data-bc-nis-bled]::before,
-  .bc-nis-stream .bc-nis-compare[data-bc-nis-bled]::before {
+  .bc-nis-stream .bc-nis-compare[data-bc-nis-bled]::before,
+  .bc-nis-stream .bc-nis-techs[data-bc-nis-bled]::before {
     content: none;
   }
 
-  .bc-nis-stream .bc-nis-compare {
+  .bc-nis-stream .bc-nis-compare,
+  .bc-nis-stream .bc-nis-techs {
     max-width: none;
     padding-top: 56px;
     padding-bottom: 24px;
@@ -1998,6 +2142,45 @@ html body .bc-nis.bc-nis { padding-bottom: 0; }
   .bc-nis-compare table { display: none; }
 
   .bc-nis-compare-cards { display: grid; gap: 14px; }
+
+  .bc-nis-techs table { display: none; }
+
+  .bc-nis-techs-cards { display: grid; gap: 14px; }
+
+  .bc-nis-profiles { grid-template-columns: 1fr; }
+
+  .bc-nis-diesel thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .bc-nis-diesel,
+  .bc-nis-diesel table,
+  .bc-nis-diesel tbody,
+  .bc-nis-diesel tr,
+  .bc-nis-diesel th,
+  .bc-nis-diesel td { display: block; width: auto; }
+
+  .bc-nis-diesel tr { padding: 14px 0 8px; border-bottom: 1px solid var(--bc-nis-linea); }
+
+  .bc-nis-diesel td,
+  .bc-nis-diesel tbody th { border: 0; padding: 4px 0; }
+
+  .bc-nis-diesel td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    font-family: var(--bc-nis-sans);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bc-nis-niebla);
+  }
 
   .bc-nis-credits-inner { flex-direction: column; align-items: flex-start; }
 

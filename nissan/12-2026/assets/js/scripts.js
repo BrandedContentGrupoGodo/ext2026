@@ -107,7 +107,7 @@
           return;
         }
         var left = item.left;
-        var hold = band.classList.contains("bc-nis-band") || band.classList.contains("bc-nis-compare");
+        var hold = band.classList.contains("bc-nis-band") || band.classList.contains("bc-nis-compare") || band.classList.contains("bc-nis-techs");
         band.style.marginLeft = (-left) + "px";
         band.style.marginRight = "0px";
         band.style.width = width + "px";
@@ -510,11 +510,13 @@
           if (live && !valid && live.parentNode) live.parentNode.removeChild(live);
         }
         var barP = video.querySelector(".bc-nis-video-bar p");
+        var videoName = barP ? barP.textContent.replace(/\s+/g, " ").trim() : "Mar de Ardora";
+        if (frame) frame.setAttribute("data-bc-nis-title", videoName);
         if (barP && dur && barP.getAttribute("data-bc-nis-dur") !== "1") {
           barP.appendChild(document.createTextNode(" · " + dur));
           barP.setAttribute("data-bc-nis-dur", "1");
         }
-        if (valid) injectVideoObject(root, video, id, dur);
+        if (valid) injectVideoObject(root, video, id, dur, videoName);
         else dropVideoObject();
       }
     }
@@ -545,7 +547,7 @@
     return "";
   }
 
-  function injectVideoObject(root, video, id, dur) {
+  function injectVideoObject(root, video, id, dur, name) {
     dropVideoObject();
     var img = video.querySelector("img");
     var thumb = "";
@@ -560,7 +562,7 @@
     var data = {
       "@context": "https://schema.org",
       "@type": "VideoObject",
-      "name": "Mar de Ardora · Capítulo 1: Lo que no vemos",
+      "name": name || "Mar de Ardora",
       "description": desc,
       "thumbnailUrl": thumb,
       "uploadDate": upload,
@@ -596,7 +598,7 @@
         }
         var iframe = document.createElement("iframe");
         iframe.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1";
-        iframe.title = "Mar de Ardora · Capítulo 1: Lo que no vemos";
+        iframe.title = frame.getAttribute("data-bc-nis-title") || "Mar de Ardora";
         iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
         iframe.setAttribute("allowfullscreen", "");
         iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
