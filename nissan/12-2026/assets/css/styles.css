@@ -267,7 +267,7 @@ html body .bc-nis.bc-nis { padding-bottom: 0; }
 .bc-nis-hero-media { position: absolute; inset: 0; z-index: 0; }
 
 .bc-nis-hero-media picture,
-.bc-nis-hero-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.bc-nis-hero-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
 
 .bc-nis-hero::after {
   content: "";
@@ -310,6 +310,11 @@ html body .bc-nis.bc-nis { padding-bottom: 0; }
   display: flex;
   flex-direction: column;
   gap: 20px;
+}
+
+/* El recorte del capítulo 2 deja el coche a la derecha. 880 px lo tapa. */
+.bc-nis-hero.is-chapter:has(img[src*="cap2-hero"]) .bc-nis-wrap {
+  width: min(700px, 48vw, calc(100% - 2 * var(--bc-nis-pad)));
 }
 
 .bc-nis-trail {
@@ -1693,12 +1698,14 @@ html body .bc-nis.bc-nis { padding-bottom: 0; }
 
 .bc-nis-faq details p { margin: 12px 0 0; padding: 0; max-width: 620px; font-family: var(--bc-nis-serif); font-weight: 400; font-size: 18px; line-height: 30px; color: var(--bc-nis-niebla); }
 
-/* Siguiente y navegación */
+/* Siguiente y navegación. Misma tarjeta en los capítulos 1, 2 y 3. */
 .bc-nis-next {
   display: grid;
-  grid-template-columns: 280px minmax(0, 1fr);
-  gap: 20px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0;
+  box-sizing: border-box;
   width: min(1200px, calc(100% - 2 * var(--bc-nis-pad)));
+  height: 324px;
   margin: 48px auto 0;
   overflow: hidden;
   border: 1px solid var(--bc-nis-linea);
@@ -1706,18 +1713,35 @@ html body .bc-nis.bc-nis { padding-bottom: 0; }
   background: var(--bc-nis-abisal);
 }
 
-.bc-nis-next-media { position: relative; min-height: 180px; }
+.bc-nis-next-media { position: relative; min-height: 0; height: 100%; }
 
 .bc-nis-next-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.bc-nis-next[aria-disabled="true"] .bc-nis-next-media img {
   filter: grayscale(0.75) brightness(0.8);
 }
 
-.bc-nis-next-copy { display: flex; flex-direction: column; gap: 8px; padding: 20px 20px 20px 0; }
+.bc-nis-next-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 48px;
+}
 
-.bc-nis-next h3 { margin: 0; font-family: var(--bc-nis-serif); font-weight: 600; font-size: 36px; line-height: 44px; }
+.bc-nis-next h3 {
+  margin: 0;
+  max-width: 500px;
+  font-family: var(--bc-nis-serif);
+  font-weight: 600;
+  font-size: 36px;
+  line-height: 44px;
+}
 
 .bc-nis-next-copy > p:not(.bc-nis-kicker):not(.bc-nis-card-meta) {
   margin: 0;
@@ -1725,16 +1749,19 @@ html body .bc-nis.bc-nis { padding-bottom: 0; }
   font-weight: 400;
   font-size: 19px;
   line-height: 30px;
+  color: var(--bc-nis-niebla);
 }
+
+.bc-nis-next .bc-nis-card-meta { margin-top: 0; }
 
 .bc-nis-pager {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px 22px;
-  width: min(var(--bc-nis-max), calc(100% - 2 * var(--bc-nis-pad)));
-  margin: 28px auto 0;
-  padding-top: 8px;
+  gap: 40px;
+  width: min(1200px, calc(100% - 2 * var(--bc-nis-pad)));
+  margin: 32px auto 0;
+  padding-bottom: 80px;
 }
 
 .bc-nis-pager p { margin: 0; font-family: var(--bc-nis-sans); font-weight: 600; font-size: 15px; }
@@ -1912,18 +1939,6 @@ html body .bc-nis.bc-nis { padding-bottom: 0; }
 
   .bc-nis-people article { grid-template-columns: 120px 340px; }
 
-  .bc-nis-next {
-    grid-template-columns: 209px 500px;
-    gap: 0;
-    width: 709px;
-    max-width: calc(100% - 40px);
-    margin-top: 48px;
-    margin-right: auto;
-    margin-left: calc((100% - min(1080px, 100% - 40px)) / 2 + 380px);
-  }
-
-  .bc-nis-next-copy { width: 500px; max-width: 100%; padding: 28px 0; }
-
   .bc-nis-tech-hint { white-space: nowrap; }
 }
 
@@ -1996,15 +2011,12 @@ html body .bc-nis.bc-nis { padding-bottom: 0; }
   .bc-nis-route,
   .bc-nis-people,
   .bc-nis-answer,
-  .bc-nis-faq,
-  .bc-nis-next { grid-template-columns: 1fr; }
+  .bc-nis-faq { grid-template-columns: 1fr; }
 
   .bc-nis-people article { grid-template-columns: 96px minmax(0, 1fr); }
 
   .bc-nis-people picture,
   .bc-nis-people img { width: 96px; height: 96px; }
-
-  .bc-nis-next-copy { padding: 4px 16px 18px; }
 
   .bc-nis-hero:not(.is-chapter) { min-height: 0; }
 
@@ -2074,6 +2086,21 @@ html body .bc-nis.bc-nis { padding-bottom: 0; }
 }
 
 @media (max-width: 767px) {
+  .bc-nis-next {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .bc-nis-next-media { aspect-ratio: 16 / 9; height: auto; }
+
+  .bc-nis-next-copy { padding: 24px; }
+
+  .bc-nis-pager {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
   .bc-nis-hero:not(.is-chapter)::after {
     background: linear-gradient(180deg, rgba(6, 10, 18, 0.8) 0%, rgba(6, 10, 18, 0.74) 50%, rgba(6, 10, 18, 0.36) 74%, rgba(6, 10, 18, 0.12) 100%);
   }
