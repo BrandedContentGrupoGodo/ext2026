@@ -1522,7 +1522,7 @@ html body .bc-nis.bc-nis { padding-bottom: 0; }
 .bc-nis-techs {
   max-width: 680px;
   margin-top: 8px;
-  padding: 28px 0 8px;
+  padding: 28px 0 72px;
   background: var(--bc-nis-abisal);
 }
 
@@ -1552,7 +1552,7 @@ html body .bc-nis.bc-nis { padding-bottom: 0; }
 .bc-nis-techs-cards { display: none; }
 
 .bc-nis-techs-card {
-  padding: 16px 16px 8px;
+  padding: 16px;
   border: 1px solid var(--bc-nis-linea);
   border-radius: 8px;
   background: rgba(11, 26, 43, 0.65);
@@ -1915,8 +1915,11 @@ html body .bc-nis.bc-nis { padding-bottom: 0; }
   .bc-nis-stream .bc-nis-techs {
     max-width: none;
     padding-top: 56px;
-    padding-bottom: 24px;
   }
+
+  .bc-nis-stream .bc-nis-compare { padding-bottom: 24px; }
+
+  .bc-nis-stream .bc-nis-techs { padding-bottom: 72px; }
 
   .bc-nis-band .bc-nis-gen { width: 100%; max-width: none; }
 
