@@ -340,15 +340,31 @@
         if (t) parts.push(t);
       });
       var body = parts.join('\n\n');
-      if (!body) return;
+      var meta = document.querySelector('meta[name="description"]');
+      var fromMeta = meta ? clean(meta.getAttribute('content') || '') : '';
+      var leadEl = root.querySelector('.bc-nis-lead, .bc-nis-hero-sub');
+      var fromLead = leadEl ? clean(leadEl.textContent) : '';
+      var desc = fromMeta || fromLead;
       document.querySelectorAll('script[type="application/ld+json"]').forEach(function (s) {
         var data;
         try { data = JSON.parse(s.textContent); } catch (e) { return; }
         var items = Array.isArray(data) ? data : (data['@graph'] || [data]);
         var changed = false;
         items.forEach(function (it) {
-          if (/Article/.test([].concat(it['@type'] || []).join(',')) && !it.articleBody) {
+          if (!/Article/.test([].concat(it['@type'] || []).join(','))) return;
+          if (body && !it.articleBody) {
             it.articleBody = body;
+            changed = true;
+          }
+          if (it.description == null || (typeof it.description === 'string' && !clean(it.description))) {
+            if (desc) {
+              it.description = desc;
+              changed = true;
+            }
+          }
+          var author = it.author;
+          if (author == null || author === '' || (typeof author === 'string' && !clean(author)) || (Array.isArray(author) && !author.length)) {
+            it.author = { '@type': 'Person', 'name': 'Ramon Ortiz' };
             changed = true;
           }
         });
