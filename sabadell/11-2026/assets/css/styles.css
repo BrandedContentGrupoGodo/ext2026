@@ -105,10 +105,14 @@
   text-underline-offset: 3px;
 }
 
-.bc-sabadell a.bc-sabadell-utm {
-  color: inherit;
+.bc-sabadell a.bc-sabadell-utm,
+.bc-sabadell a.bc-sabadell-utm:hover,
+.bc-sabadell a.bc-sabadell-utm:focus,
+.bc-sabadell a.bc-sabadell-utm:focus-visible {
+  color: var(--bc-sabadell-azul);
   font-style: italic;
   text-decoration-line: underline;
+  text-decoration-color: var(--bc-sabadell-azul);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
@@ -116,11 +120,7 @@
 .bc-sabadell a.bc-sabadell-utm:hover,
 .bc-sabadell a.bc-sabadell-utm:focus,
 .bc-sabadell a.bc-sabadell-utm:focus-visible {
-  color: var(--bc-sabadell-azul);
-  font-style: italic;
-  text-decoration-line: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
 }
 
 .bc-sabadell a.bc-sabadell-utm em {
@@ -144,6 +144,17 @@
 
 .bc-sabadell a.bc-sabadell-btn.is-ghost:hover,
 .bc-sabadell a.bc-sabadell-btn.is-ghost:focus-visible { color: var(--bc-sabadell-azul); }
+
+.bc-sabadell a.bc-sabadell-btn.is-on-blue,
+.bc-sabadell a.bc-sabadell-btn.is-on-blue:hover,
+.bc-sabadell a.bc-sabadell-btn.is-on-blue:focus,
+.bc-sabadell a.bc-sabadell-btn.is-on-blue:focus-visible,
+.bc-sabadell span.bc-sabadell-btn.is-on-blue {
+  background: var(--bc-sabadell-blanco);
+  color: var(--bc-sabadell-azul);
+  border: 0;
+  text-decoration: none;
+}
 
 .bc-sabadell :focus-visible {
   outline: 2px solid var(--bc-sabadell-azul);
@@ -778,6 +789,22 @@
 
 .bc-sabadell-decision-by { font-size: 15px; font-weight: 600; }
 
+.bc-sabadell-decision-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding-top: 28px;
+  border-top: 1px solid var(--bc-sabadell-blanco);
+}
+
+.bc-sabadell-decision-cta-text {
+  margin: 0;
+  font-size: clamp(1.15rem, 1.6vw, 1.375rem);
+  font-weight: 400;
+  line-height: 1.45;
+}
+
 /* Sobre la serie (hub) */
 
 .bc-sabadell-about {
@@ -1156,6 +1183,12 @@
 
 .bc-sabadell .bc-sabadell-body > .bc-sabadell-break + * { margin-top: 0; }
 
+.bc-sabadell .bc-sabadell-body > p.bc-sabadell-close {
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid var(--bc-sabadell-negro);
+}
+
 .bc-sabadell blockquote.bc-sabadell-quote,
 .bc-sabadell figure.bc-sabadell-stat {
   border: 0;
@@ -1335,7 +1368,7 @@
 .bc-sabadell-seriesnote-in {
   display: flex;
   align-items: center;
-  gap: 64px;
+  justify-content: center;
 }
 
 .bc-sabadell-seriesnote-in > p {
@@ -1406,8 +1439,8 @@
   .bc-sabadell-go { width: 44px; height: 44px; }
   .bc-sabadell-section-head,
   .bc-sabadell-follow-head,
-  .bc-sabadell-brandline,
-  .bc-sabadell-seriesnote-in { align-items: flex-start; flex-direction: column; }
+  .bc-sabadell-brandline { align-items: flex-start; flex-direction: column; }
+  .bc-sabadell-seriesnote-in { align-items: center; justify-content: center; }
   .bc-sabadell-campaign { margin-left: 0; }
   .bc-sabadell-people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bc-sabadell-nav { grid-template-columns: 1fr; }

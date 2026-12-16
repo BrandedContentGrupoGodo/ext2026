@@ -15,8 +15,10 @@
    - ?fecha=2026-12-28T09:00  (también vale ?fecha=2026-12-28)
    - ?sinurl=1  usa `url` y `hub` también en la maqueta
    En lavanguardia.com el reloj de prueba se ignora.
-   `enlaceCampaña`, si existe, enlaza el nombre «Hacer empresa» en el capítulo.
-   Sin ese campo no se pinta ningún enlace de campaña.
+   `enlaceCampaña` enlaza las menciones marcadas de «Hacer empresa» en el capítulo.
+   `enlaceCampañaHub` hace lo mismo en el hub. Vacío = el nombre queda en cursiva, sin enlace.
+   `ctaTexto` y `ctaBoton`, junto con `enlaceCampaña`, pintan el botón de «La decisión».
+   Si falta alguno, en La Vanguardia no se pinta. En la maqueta se ve el diseño con un texto de relleno.
 
    Imagen: primero `img` / `imgMini`. Si faltan y hay `youtubeId`, la miniatura de YouTube.
    Los campos marcados como provisionales puede cambiarlos el cliente.
@@ -24,6 +26,7 @@
 window.HACER_EMPRESA = {
   hub: "https://www.lavanguardia.com/economia/20261130/11694871/hacer-empresa-decisiones-cambian-rumbo-empresa-sabadell-brl.html",
   hubPrueba: "index.html",
+  enlaceCampañaHub: "",
   episodios: [
     {
       n: "01",
@@ -42,6 +45,8 @@ window.HACER_EMPRESA = {
       imgMiniAlt: "Jesús Ballvé, fundador y CEO de NOX",
       youtubeId: "Q5CPpiYf7tk",
       enlaceCampaña: "https://www.bancsabadell.com/bsnacional/es/empresas/hub-empresa/hacer-empresa/nox/?dlink=mc-spo:nf-la_vanguardia:nc-zzzz_brn_brd_not_punct_hacerempresacomms:c-nox:f-art%C3%ADculo_:tp-all:sp-tradicional",
+      ctaTexto: "",
+      ctaBoton: "",
       decision: "Viajar a China con una pala y una última oportunidad", /* provisional */
       cita: "“Los fallos habían sido nuestros y estaba en nuestra mano rectificar y aprender, y volver a hacerlo bien”", /* provisional */
       autorCita: "Jesús Ballvé, fundador y CEO de NOX"
@@ -60,6 +65,9 @@ window.HACER_EMPRESA = {
       imgAlt: "",
       imgMiniAlt: "",
       youtubeId: "",
+      enlaceCampaña: "https://www.bancsabadell.com/bsnacional/es/empresas/hub-empresa/hacer-empresa/vicio/?dlink=mc-spo:nf-lavanguardia:nc-zzzz_brn_brd_not_punct_hacerempresacomms:c-vicio:f-articulo_:t-cas:tp-all:sp-tradicional",
+      ctaTexto: "",
+      ctaBoton: "",
       decision: "Dejar las pizzas para centrarse solo en las hamburguesas",
       cita: "Elegir es renunciar, y cuando eliges algo estás dispuesto a asumir la peor de las consecuencias de la decisión que no has tomado",
       autorCita: "Oriol de Pablo, CEO & Co-Founder de VICIO"

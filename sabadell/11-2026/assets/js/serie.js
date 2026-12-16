@@ -84,7 +84,7 @@
     applyHubLinks(root, hubHref);
 
     if (pieza === "hub") renderHub(root, eps);
-    else renderCapitulo(root, pieza, eps, hubHref);
+    else renderCapitulo(root, pieza, eps, hubHref, local);
 
     bindVideo(root);
     bindFalls(root);
@@ -404,6 +404,7 @@
     }
     var nota = root.querySelector("[data-bc-sabadell-rango]");
     if (nota && eps.length) nota.textContent = eps.length + " episodios";
+    applyCampaignLinks(root, null);
   }
 
   function featurePublicado(ep) {
@@ -473,7 +474,7 @@
       + "</div></div>";
   }
 
-  function renderCapitulo(root, pieza, eps, hubHref) {
+  function renderCapitulo(root, pieza, eps, hubHref, local) {
     var idx = -1;
     eps.forEach(function (ep, i) { if (ep.n === pieza) idx = i; });
     var actual = idx >= 0 ? eps[idx] : null;
@@ -521,24 +522,58 @@
     var decision = root.querySelector("[data-bc-sabadell-decision-capitulo]");
     if (decision && actual && (actual.decision || actual.cita)) {
       decision.innerHTML = decisionHtml(actual, false, false);
+      var cta = ctaCapituloHtml(actual, local);
+      var copy = decision.querySelector(".bc-sabadell-decision-copy");
+      if (cta && copy) copy.insertAdjacentHTML("beforeend", cta);
     }
     applyCampaignLinks(root, actual);
   }
 
+  function campo(valor) {
+    return valor && String(valor).trim();
+  }
+
+  function ctaCapituloHtml(ep, local) {
+    var raw = (ep && ep.raw) || {};
+    var href = campo(raw.enlaceCampaña);
+    var texto = campo(raw.ctaTexto);
+    var boton = campo(raw.ctaBoton);
+    if (href && texto && boton) return ctaBloque(href, texto, boton, false);
+    if (!local) return "";
+    return ctaBloque(href, texto || "[Texto pendiente del cliente]", boton || "[Botón]", true);
+  }
+
+  function ctaBloque(href, texto, boton, pending) {
+    var nobody = pending ? " data-bc-nobody" : "";
+    var link = href
+      ? '<a class="bc-sabadell-btn is-on-blue" href="' + esc(href) + '" target="_blank" rel="sponsored noopener" data-track="capitulo-cta-sabadell"' + nobody + "><span>" + esc(boton) + "</span></a>"
+      : '<span class="bc-sabadell-btn is-on-blue"' + nobody + "><span>" + esc(boton) + "</span></span>";
+    return '<div class="bc-sabadell-decision-cta"' + nobody + ">"
+      + '<p class="bc-sabadell-decision-cta-text">' + esc(texto) + "</p>"
+      + link
+      + "</div>";
+  }
+
   function applyCampaignLinks(root, ep) {
-    var raw = ep && ep.raw;
-    var href = raw && raw.enlaceCampaña && String(raw.enlaceCampaña).trim();
-    root.querySelectorAll("a.bc-sabadell-utm").forEach(function (a) {
-      if (!href) {
-        var parent = a.parentNode;
-        if (!parent) return;
-        while (a.firstChild) parent.insertBefore(a.firstChild, a);
-        parent.removeChild(a);
-        return;
+    var data = window.HACER_EMPRESA || {};
+    var hubHref = campo(data.enlaceCampañaHub);
+    var episodioHref = campo(ep && ep.raw && ep.raw.enlaceCampaña);
+    root.querySelectorAll("[data-bc-enlace-campana]").forEach(function (el) {
+      if (el.closest("a")) return;
+      var href = el.getAttribute("data-bc-enlace-campana") === "hub" ? hubHref : episodioHref;
+      if (!href) return;
+      var a = document.createElement("a");
+      a.className = "bc-sabadell-utm";
+      a.href = href;
+      a.target = "_blank";
+      a.rel = "sponsored noopener";
+      var track = el.getAttribute("data-track");
+      if (track) {
+        a.setAttribute("data-track", track);
+        el.removeAttribute("data-track");
       }
-      a.setAttribute("href", href);
-      a.setAttribute("target", "_blank");
-      a.setAttribute("rel", "sponsored noopener");
+      el.parentNode.insertBefore(a, el);
+      a.appendChild(el);
     });
   }
 
