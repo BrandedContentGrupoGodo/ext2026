@@ -17,7 +17,105 @@
       bcNisVideo(root);
       bcNisAnchors(root);
       bcNisReveal(root);
+      bcNisSchedule(root);
     });
+  }
+
+  /* El HTML lleva el enlace final. Antes de data-bc-nis-desde, el script lo deja
+     bloqueado. A partir de esa hora no toca nada. El articleBody ya se ha rellenado. */
+  function bcNisSchedule(root) {
+    window.setTimeout(function () {
+      var now = Date.now();
+      Array.prototype.forEach.call(root.querySelectorAll("[data-bc-nis-desde]"), function (el) {
+        var at = Date.parse(el.getAttribute("data-bc-nis-desde"));
+        if (isNaN(at) || now >= at) return;
+        bcNisHold(el);
+      });
+    }, 0);
+  }
+
+  function bcNisDisponible(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || "");
+    var months = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+    if (!m) return "";
+    var month = months[parseInt(m[2], 10) - 1];
+    if (!month) return "";
+    return "Disponible el " + parseInt(m[3], 10) + " de " + month;
+  }
+
+  function bcNisHold(el) {
+    var link = el.matches("a[href]") ? el : el.querySelector("a[href]");
+    if (!link) return;
+    var cuando = bcNisDisponible(el.getAttribute("data-bc-nis-desde") || link.getAttribute("data-bc-nis-desde"));
+    var lock = '<svg class="bc-nis-lock" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.25" y="7" width="9.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5.1a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+    link.removeAttribute("href");
+    link.setAttribute("aria-disabled", "true");
+    link.tabIndex = -1;
+
+    if (link.classList.contains("bc-nis-card")) {
+      link.classList.remove("is-available");
+      var media = link.querySelector(".bc-nis-card-media");
+      if (media && !media.querySelector(".bc-nis-seal")) {
+        var seal = document.createElement("p");
+        seal.className = "bc-nis-seal";
+        seal.setAttribute("data-bc-nobody", "");
+        seal.innerHTML = lock + " Próximamente";
+        media.appendChild(seal);
+      }
+      var go = link.querySelector(".bc-nis-card-go");
+      if (go) go.hidden = true;
+      if (cuando && !link.querySelector(".bc-nis-card-meta")) {
+        var meta = document.createElement("p");
+        meta.className = "bc-nis-card-meta";
+        meta.setAttribute("data-bc-nobody", "");
+        meta.textContent = cuando;
+        var body = link.querySelector(".bc-nis-card-body");
+        if (body) body.appendChild(meta);
+      }
+      return;
+    }
+
+    if (link.classList.contains("bc-nis-series-num")) {
+      if (!link.querySelector("[data-bc-nis-soon]")) {
+        var soon = document.createElement("span");
+        soon.className = "bc-nis-sr";
+        soon.setAttribute("data-bc-nis-soon", "");
+        soon.setAttribute("data-bc-nobody", "");
+        soon.textContent = ", próximamente";
+        link.appendChild(soon);
+      }
+      return;
+    }
+
+    if (link.classList.contains("bc-nis-next")) {
+      var kicker = link.querySelector(".bc-nis-kicker");
+      if (kicker && !kicker.querySelector(".bc-nis-lock")) {
+        kicker.insertAdjacentHTML("afterbegin", lock + " ");
+        var bit = document.createElement("span");
+        bit.setAttribute("data-bc-nobody", "");
+        bit.textContent = " · Próximamente";
+        kicker.appendChild(bit);
+      }
+      if (cuando && !link.querySelector(".bc-nis-card-meta")) {
+        var metaNext = document.createElement("p");
+        metaNext.className = "bc-nis-card-meta";
+        metaNext.setAttribute("data-bc-nobody", "");
+        metaNext.textContent = cuando;
+        var copy = link.querySelector(".bc-nis-next-copy");
+        if (copy) copy.appendChild(metaNext);
+      }
+      return;
+    }
+
+    var stopMeta = link.querySelector(".bc-nis-stop-meta");
+    if (stopMeta && !stopMeta.querySelector(".bc-nis-stop-state")) {
+      stopMeta.appendChild(document.createTextNode(" · "));
+      var state = document.createElement("span");
+      state.className = "bc-nis-stop-state";
+      state.setAttribute("data-bc-nobody", "");
+      state.textContent = "Próximamente";
+      stopMeta.appendChild(state);
+    }
   }
 
   /* Mide lo que tapa arriba (cabecera de LV u otro medio) y lo guarda en --bc-nis-lv-h.

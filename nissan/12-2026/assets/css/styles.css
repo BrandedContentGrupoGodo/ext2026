@@ -489,6 +489,14 @@ html body .bc-nis.bc-nis { padding-bottom: 0; }
 
 .bc-nis-series a.bc-nis-series-num:hover { border-color: var(--bc-nis-ardora); color: var(--bc-nis-ardora); }
 
+.bc-nis-series a.bc-nis-series-num[aria-disabled="true"],
+.bc-nis-series a.bc-nis-series-num[aria-disabled="true"]:hover {
+  border-color: var(--bc-nis-niebla);
+  color: var(--bc-nis-niebla);
+  cursor: default;
+  pointer-events: none;
+}
+
 /* Tarjetas de capítulo */
 .bc-nis-hero-copy {
   display: flex;
@@ -977,6 +985,10 @@ html body .bc-nis.bc-nis { padding-bottom: 0; }
 .bc-nis-stop-label a { display: block; color: inherit; text-decoration: none; }
 
 .bc-nis-stop-label a:hover .bc-nis-stop-place { color: var(--bc-nis-ardora); }
+
+.bc-nis-stop-label a[aria-disabled="true"] { cursor: default; pointer-events: none; }
+
+.bc-nis-stop-label a[aria-disabled="true"]:hover .bc-nis-stop-place { color: inherit; }
 
 .bc-nis-stop-state {
   display: inline;
@@ -1699,6 +1711,10 @@ html body .bc-nis.bc-nis { padding-bottom: 0; }
 .bc-nis-faq details p { margin: 12px 0 0; padding: 0; max-width: 620px; font-family: var(--bc-nis-serif); font-weight: 400; font-size: 18px; line-height: 30px; color: var(--bc-nis-niebla); }
 
 /* Siguiente y navegación. Misma tarjeta en los capítulos 1, 2 y 3. */
+a.bc-nis-next { color: inherit; text-decoration: none; }
+
+a.bc-nis-next[aria-disabled="true"] { cursor: default; }
+
 .bc-nis-next {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
