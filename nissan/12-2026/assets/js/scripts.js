@@ -298,7 +298,7 @@
     });
   }
 
-  /* Lee el bloque .bc-nis-config. Sin ID no hay vídeo, ni índice, ni VideoObject. */
+  /* Lee el bloque .bc-nis-config. Sin ID no hay vídeo ni índice. El VideoObject escrito en el fragmento se conserva. */
   function bcNisRoute(root) {
     var map = root.querySelector(".bc-nis-map");
     if (!map || map.getAttribute("data-bc-nis-route") === "1") return;
@@ -516,8 +516,8 @@
           barP.appendChild(document.createTextNode(" · " + dur));
           barP.setAttribute("data-bc-nis-dur", "1");
         }
-        if (valid) injectVideoObject(root, video, id, dur, videoName);
-        else dropVideoObject();
+        if (valid && !hasStaticVideoObject()) injectVideoObject(root, video, id, dur, videoName);
+        else if (!valid) dropVideoObject();
       }
     }
 
@@ -531,11 +531,18 @@
     }
   }
 
-  function dropVideoObject() {
+  function hasStaticVideoObject() {
+    var found = false;
     document.querySelectorAll('script[type="application/ld+json"]').forEach(function (s) {
-      if (s.getAttribute("data-bc-nis-videoobject") === "1" || /"@type"\s*:\s*"VideoObject"/.test(s.textContent)) {
-        if (s.parentNode) s.parentNode.removeChild(s);
-      }
+      if (s.getAttribute("data-bc-nis-videoobject") === "1") return;
+      if (/"@type"\s*:\s*"VideoObject"/.test(s.textContent)) found = true;
+    });
+    return found;
+  }
+
+  function dropVideoObject() {
+    document.querySelectorAll('script[data-bc-nis-videoobject="1"]').forEach(function (s) {
+      if (s.parentNode) s.parentNode.removeChild(s);
     });
   }
 
@@ -547,26 +554,38 @@
     return "";
   }
 
+  function posterThumb(img, id) {
+    var fallback = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+    var raw = "";
+    if (img) raw = img.getAttribute("data-src") || "";
+    if (!raw || /^data:/i.test(raw)) raw = img ? (img.getAttribute("src") || "") : "";
+    if (!raw || /^data:/i.test(raw)) return fallback;
+    var abs = raw;
+    try { abs = new URL(raw, document.baseURI).href; } catch (e) {}
+    if (/^data:/i.test(abs)) return fallback;
+    if (/^https:\/\//i.test(abs)) return abs;
+    var at = abs.indexOf("/nissan/12-2026/");
+    if (at !== -1) return "https://brandedcontentgrupogodo.github.io/ext2026" + abs.slice(at);
+    return fallback;
+  }
+
   function injectVideoObject(root, video, id, dur, name) {
     dropVideoObject();
-    var img = video.querySelector("img");
-    var thumb = "";
-    if (img && img.getAttribute("src")) {
-      try { thumb = new URL(img.getAttribute("src"), document.baseURI).href; } catch (e) { thumb = img.getAttribute("src"); }
-    }
-    if (!thumb) thumb = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+    var titleEl = root.querySelector(".bc-nis-chapter-title");
+    var title = titleEl ? titleEl.textContent.replace(/\s+/g, " ").trim() : "";
     var time = root.querySelector(".bc-nis-byline time");
-    var upload = (time && time.getAttribute("datetime")) || new Date().toISOString().slice(0, 10);
+    var upload = (time && time.getAttribute("datetime")) || "";
     var lead = root.querySelector(".bc-nis-lead");
     var desc = lead ? lead.textContent.replace(/\s+/g, " ").trim() : "";
     var data = {
       "@context": "https://schema.org",
       "@type": "VideoObject",
-      "name": name || "Mar de Ardora",
+      "name": title || name || "Mar de Ardora",
       "description": desc,
-      "thumbnailUrl": thumb,
+      "thumbnailUrl": posterThumb(video.querySelector("img"), id),
       "uploadDate": upload,
-      "embedUrl": "https://www.youtube-nocookie.com/embed/" + id
+      "embedUrl": "https://www.youtube.com/embed/" + id,
+      "contentUrl": "https://www.youtube.com/watch?v=" + id
     };
     var iso = isoDuration(dur);
     if (iso) data.duration = iso;
