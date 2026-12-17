@@ -312,9 +312,12 @@ html body .bc-nis.bc-nis { padding-bottom: 0; }
   gap: 20px;
 }
 
-/* El recorte del capítulo 2 deja el coche a la derecha. 880 px lo tapa. */
-.bc-nis-hero.is-chapter:has(img[src*="cap2-hero"]) .bc-nis-wrap {
-  width: min(700px, 48vw, calc(100% - 2 * var(--bc-nis-pad)));
+/* El recorte del capítulo 2 deja el coche a la derecha. 880 px lo tapa.
+   Solo en escritorio: en móvil el titular usa el mismo ancho que el capítulo 1. */
+@media (min-width: 768px) {
+  .bc-nis-hero.is-chapter:has(img[src*="cap2-hero"]) .bc-nis-wrap {
+    width: min(700px, 48vw, calc(100% - 2 * var(--bc-nis-pad)));
+  }
 }
 
 .bc-nis-trail {
