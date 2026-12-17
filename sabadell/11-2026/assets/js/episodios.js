@@ -16,9 +16,11 @@
    - ?sinurl=1  usa `url` y `hub` también en la maqueta
    En lavanguardia.com el reloj de prueba se ignora.
    `enlaceCampaña` enlaza las menciones marcadas de «Hacer empresa» en el capítulo.
+   `enlacesCampaña` hace lo mismo con cambio por fecha: se usa el último `desde` ya cumplido
+   (en la maqueta, con el reloj de ?fecha). Si no hay ninguno vigente, no hay enlace.
    `enlaceCampañaHub` hace lo mismo en el hub. Vacío = el nombre queda en cursiva, sin enlace.
-   `ctaTexto` y `ctaBoton`, junto con `enlaceCampaña`, pintan el botón de «La decisión».
-   Si falta alguno, en La Vanguardia no se pinta. En la maqueta se ve el diseño con un texto de relleno.
+   `ctaTexto` y `ctaBoton`, junto con el enlace de campaña vigente, pintan el botón de «La decisión».
+   Si falta el texto, el botón o el enlace, el bloque no se pinta.
 
    Imagen: primero `img` / `imgMini`. Si faltan y hay `youtubeId`, la miniatura de YouTube.
    Los campos marcados como provisionales puede cambiarlos el cliente.
@@ -64,10 +66,13 @@ window.HACER_EMPRESA = {
       img: "",
       imgAlt: "",
       imgMiniAlt: "",
-      youtubeId: "",
-      enlaceCampaña: "https://www.bancsabadell.com/bsnacional/es/empresas/hub-empresa/hacer-empresa/vicio/?dlink=mc-spo:nf-lavanguardia:nc-zzzz_brn_brd_not_punct_hacerempresacomms:c-vicio:f-articulo_:t-cas:tp-all:sp-tradicional",
-      ctaTexto: "",
-      ctaBoton: "",
+      youtubeId: "TanLQBOmRdo",
+      enlacesCampaña: [
+        { desde: "2026-12-28T00:00:00+01:00", url: "https://www.bancsabadell.com/bsnacional/es/empresas/hub-empresa/hacer-empresa/vicio/?dlink=mc-spo:nf-lavanguardia:nc-zzzz_brn_brd_not_punct_hacerempresacomms:c-vicio:f-articulo_:t-cas:tp-all:sp-tradicional" },
+        { desde: "2026-12-29T00:00:00+01:00", url: "https://www.bancsabadell.com/bsnacional/es/empresas/hub-empresa/hacer-empresa/?dlink=mc-spo:nf-lavanguardia:nc-zzzz_brn_brd_not_punct_hacerempresacomms:c-vicio:f-articulo_:t-cas:tp-all:sp-tradicional" }
+      ],
+      ctaTexto: "¿Qué decisiones pueden cambiar el futuro de una empresa? Emprender implica asumir riesgos, aprender de los errores y saber renunciar a determinados caminos para avanzar en otros. Descubre cómo han afrontado estos desafíos los protagonistas de Hacer empresa, un proyecto de Banco Sabadell que puedes seguir en Sabadell Hub Empresa",
+      ctaBoton: "Explora más historias empresariales",
       decision: "Dejar las pizzas para centrarse solo en las hamburguesas",
       cita: "Elegir es renunciar, y cuando eliges algo estás dispuesto a asumir la peor de las consecuencias de la decisión que no has tomado",
       autorCita: "Oriol de Pablo, CEO & Co-Founder de VICIO"
