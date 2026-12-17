@@ -6,7 +6,7 @@ Landing branded content (vanilla HTML/CSS/JS). Preview en GitHub Pages; integrac
 
 - Diseño aprobado y validado en preview manual.
 - Assets WebP y textos literales incorporados.
-- Capítulos 01–05 con URLs definitivas (enlazados también sin JS).
+- Capítulos 01–06 con URLs definitivas (enlazados también sin JS). Serie completa.
 - Root: `.bc-czfb`.
 - Fragmento Xalok borrador listo (local, no versionado).
 
@@ -27,11 +27,11 @@ Landing branded content (vanilla HTML/CSS/JS). Preview en GitHub Pages; integrac
 - 03 Mujeres de la nueva industria — `czfb-cap-03-mujeres.jpg`
 - 04 La IA que no destruyó su empleo… — `czfb-cap-04-ia.jpg`
 - 05 Del taller al robot — `czfb-cap-05-robots.jpg`
+- 06 La generación que fabricará el futuro — `czfb-cap-06-jovoenes-stem.jpg`
 
 ## Pendientes
 
-- Capítulo 06 (imagen `czfb-cap-06-jovoenes-stem.jpg` ya en assets).
-- Regenerar/pegar fragmento en Xalok tras cada apertura y validar en CMS.
+- Pegar el fragmento actualizado en Xalok y validar en CMS.
 
 ## Contenedores Xalok
 
