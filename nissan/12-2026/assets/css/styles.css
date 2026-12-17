@@ -1536,7 +1536,7 @@ html body .bc-nis.bc-nis { padding-bottom: 0; }
 /* Capítulo 2 · cuatro tecnologías, perfiles y diésel */
 .bc-nis-techs {
   max-width: 680px;
-  margin-top: 8px;
+  margin: 8px 0 48px;
   padding: 28px 0 72px;
   background: var(--bc-nis-abisal);
 }
@@ -1600,12 +1600,12 @@ html body .bc-nis.bc-nis { padding-bottom: 0; }
 
 .bc-nis-techs-card dd { margin: 2px 0 0; font-family: var(--bc-nis-sans); font-size: 15px; line-height: 1.4; }
 
-.bc-nis-profiles {
+.bc-nis ul.bc-nis-profiles {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
   max-width: 680px;
-  margin: 8px 0 32px;
+  margin: 8px 0 48px;
   padding: 0;
   list-style: none;
 }
