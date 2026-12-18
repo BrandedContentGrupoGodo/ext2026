@@ -604,15 +604,20 @@
 
   function tarjetaNav(ep, lado) {
     if (ep.publicado) {
-      var kicker = lado === "prev"
-        ? "← Episodio anterior · " + ep.n
-        : "Siguiente episodio · " + ep.n;
-      var track = lado === "prev" ? "capitulo-anterior" : "capitulo-siguiente";
+      var anterior = lado === "prev";
+      var flecha = anterior
+        ? '<span class="bc-sabadell-jump-arrow" aria-hidden="true">←</span> '
+        : "";
+      var flechaFin = anterior
+        ? ""
+        : ' <span class="bc-sabadell-jump-arrow is-next" aria-hidden="true">→</span>';
+      var kicker = (anterior ? "Episodio anterior · " : "Siguiente episodio · ") + ep.n;
+      var track = anterior ? "capitulo-anterior" : "capitulo-siguiente";
       return ''
         + '<a class="bc-sabadell-jump is-live" href="' + esc(ep.href) + '" data-track="' + track + '" aria-label="Ver el episodio ' + esc(nPlain(ep.n)) + ': ' + esc(ep.empresa) + '">'
-        + still(ep, "mini", false)
+        + '<span class="bc-sabadell-jump-media">' + still(ep, "mini", false) + "</span>"
         + "<div>"
-        + '<p class="bc-sabadell-jump-kicker">' + esc(kicker) + "</p>"
+        + '<p class="bc-sabadell-jump-kicker">' + flecha + esc(kicker) + flechaFin + "</p>"
         + '<p class="bc-sabadell-jump-name">' + esc(ep.empresa) + "</p>"
         + '<p class="bc-sabadell-jump-title">' + esc(ep.titularCorto) + "</p>"
         + "</div></a>";

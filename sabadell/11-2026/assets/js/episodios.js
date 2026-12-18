@@ -59,9 +59,8 @@ window.HACER_EMPRESA = {
       sale: "2026-12-28T05:00:00+01:00",
       url: "",
       urlPrueba: "02-vicio.html",
-      titular: "“Elegir es renunciar”: la decisión que ayudó a transformar una pequeña empresa en una marca de éxito",
-      /* El Figma no trae un titular corto distinto. Se usa el titular completo. */
-      titularCorto: "“Elegir es renunciar”: la decisión que ayudó a transformar una pequeña empresa en una marca de éxito",
+      titular: "Renunciar para crecer: la decisión que ayudó a transformar una pequeña empresa en una marca de éxito",
+      titularCorto: "Renunciar para crecer",
       entradilla: "VICIO empezó vendiendo pizzas y hamburguesas hasta que decidió concentrarse en un solo producto. Banco Sabadell recupera esta historia de decisiones y aprendizajes en su serie Hacer empresa",
       img: "",
       imgAlt: "",
@@ -74,8 +73,8 @@ window.HACER_EMPRESA = {
       ctaTexto: "¿Qué decisiones pueden cambiar el futuro de una empresa? Emprender implica asumir riesgos, aprender de los errores y saber renunciar a determinados caminos para avanzar en otros. Descubre cómo han afrontado estos desafíos los protagonistas de Hacer empresa, un proyecto de Banco Sabadell que puedes seguir en Sabadell Hub Empresa",
       ctaBoton: "Explora más historias empresariales",
       decision: "Dejar las pizzas para centrarse solo en las hamburguesas",
-      cita: "Elegir es renunciar, y cuando eliges algo estás dispuesto a asumir la peor de las consecuencias de la decisión que no has tomado",
-      autorCita: "Oriol de Pablo, CEO & Co-Founder de VICIO"
+      cita: "Una gran simplicidad externa cobija una gran complejidad interna",
+      autorCita: "Mariano Citterio, chef ejecutivo de VICIO"
     },
     { n: "03", sale: "2027-01-11T05:00:00+01:00", urlPrueba: "plantilla-capitulo.html?ep=03", youtubeId: "", imgAlt: "", imgMiniAlt: "" },
     { n: "04", sale: "2027-01-25T05:00:00+01:00", urlPrueba: "plantilla-capitulo.html?ep=04", youtubeId: "", imgAlt: "", imgMiniAlt: "" },
