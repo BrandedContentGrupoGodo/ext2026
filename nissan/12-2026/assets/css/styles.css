@@ -2388,6 +2388,40 @@ a.bc-nis-next[aria-disabled="true"] { cursor: default; }
     color: var(--bc-nis-niebla);
   }
 
+  .bc-nis-gen tbody,
+  .bc-nis-diesel tbody {
+    display: grid;
+    gap: 12px;
+  }
+
+  .bc-nis-gen tr,
+  .bc-nis-diesel tr {
+    padding: 18px;
+    border: 0;
+    border-radius: 8px;
+    background: #13283c;
+  }
+
+  .bc-nis-gen td,
+  .bc-nis-diesel td,
+  .bc-nis-gen tbody th,
+  .bc-nis-diesel tbody th {
+    border: 0;
+    padding: 10px 0 0;
+  }
+
+  .bc-nis-gen tbody th[scope="row"],
+  .bc-nis-diesel tbody th[scope="row"] {
+    width: auto;
+    margin: 0;
+    padding: 0 0 4px;
+    font-family: var(--bc-nis-serif);
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 26px;
+    color: var(--bc-nis-espuma);
+  }
+
   .bc-nis-credits-inner { flex-direction: column; align-items: flex-start; }
 
   .bc-nis-credits-sign { margin-left: 0; }
