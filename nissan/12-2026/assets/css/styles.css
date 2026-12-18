@@ -338,6 +338,13 @@ html body .bc-nis.bc-nis { padding-bottom: 0; }
     line-height: 1.15;
     max-width: none;
   }
+
+  /* Oscuro sobre la columna (acaba hacia el 62 %) y transparente desde el 68 %. */
+  .bc-nis-hero.is-chapter:has(img[src*="cap3-hero"])::after {
+    background:
+      linear-gradient(180deg, rgba(6, 10, 18, 0) 90%, rgba(6, 10, 18, 1) 100%),
+      linear-gradient(90deg, rgba(6, 10, 18, 0.92) 0%, rgba(6, 10, 18, 0.88) 40%, rgba(6, 10, 18, 0.82) 58%, rgba(6, 10, 18, 0.16) 68%, rgba(6, 10, 18, 0) 76%);
+  }
 }
 
 @media (max-width: 767px) {
@@ -350,6 +357,10 @@ html body .bc-nis.bc-nis { padding-bottom: 0; }
   .bc-nis-hero.is-chapter:has(img[src*="cap3-hero"]) .bc-nis-hero-content {
     padding-top: 88px;
     padding-bottom: 20px;
+  }
+
+  .bc-nis-hero.is-chapter:has(img[src*="cap3-hero"])::after {
+    background: linear-gradient(180deg, rgba(6, 10, 18, 0.9) 0%, rgba(6, 10, 18, 0.84) 42%, rgba(6, 10, 18, 0.78) 78%, rgba(6, 10, 18, 0.62) 100%);
   }
 }
 
