@@ -446,8 +446,22 @@ html.bc-endesa-js .bc-endesa:not(.is-canvas-failed) .bc-endesa-hero__title {
 }
 
 .bc-endesa #capitulo-05 .bc-endesa-chapter__bg {
-  object-position: 84% 30%;
+  object-position: 22% center;
   filter: brightness(1.08);
+}
+
+.bc-endesa #capitulo-05[data-bc-endesa-open] .bc-endesa-chapter__cta {
+  display: none;
+}
+
+html.bc-endesa-cap5-open .bc-endesa #capitulo-05 .bc-endesa-chapter__cta,
+.bc-endesa #capitulo-05.is-open .bc-endesa-chapter__cta {
+  display: inline-flex;
+}
+
+html.bc-endesa-cap5-open .bc-endesa #capitulo-05 .bc-endesa-chapter__status,
+.bc-endesa #capitulo-05.is-open .bc-endesa-chapter__status {
+  display: none;
 }
 
 .bc-endesa .bc-endesa-chapter__shade {

@@ -30,6 +30,7 @@
     initIndex(root);
     initSmoothAnchors(root);
     initQuoteStage(root);
+    initScheduledChapters(root);
 
     if (reduceQuery) {
       var onReduce = function () {
@@ -544,6 +545,32 @@
           reveal(section);
         }
       });
+    }
+  }
+
+  function initScheduledChapters(root) {
+    var chapters = root.querySelectorAll("[data-bc-endesa-open]");
+    var i;
+
+    function apply(chapter, openAt) {
+      if (Date.now() < openAt) return;
+      chapter.classList.add("is-open");
+      document.documentElement.classList.add("bc-endesa-cap5-open");
+    }
+
+    for (i = 0; i < chapters.length; i += 1) {
+      (function (chapter) {
+        var openAt = Date.parse(chapter.getAttribute("data-bc-endesa-open") || "");
+        var wait;
+        if (isNaN(openAt)) return;
+        apply(chapter, openAt);
+        wait = openAt - Date.now();
+        if (wait > 0 && wait < 2147483647) {
+          window.setTimeout(function () {
+            apply(chapter, openAt);
+          }, wait);
+        }
+      })(chapters[i]);
     }
   }
 
