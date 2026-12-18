@@ -339,11 +339,11 @@ html body .bc-nis.bc-nis { padding-bottom: 0; }
     max-width: none;
   }
 
-  /* Oscuro sobre la columna (acaba hacia el 62 %) y transparente desde el 68 %. */
+  /* Oscuro sobre la columna y transparente desde el 68 %. */
   .bc-nis-hero.is-chapter:has(img[src*="cap3-hero"])::after {
     background:
-      linear-gradient(180deg, rgba(6, 10, 18, 0) 90%, rgba(6, 10, 18, 1) 100%),
-      linear-gradient(90deg, rgba(6, 10, 18, 0.92) 0%, rgba(6, 10, 18, 0.88) 40%, rgba(6, 10, 18, 0.82) 58%, rgba(6, 10, 18, 0.16) 68%, rgba(6, 10, 18, 0) 76%);
+      linear-gradient(180deg, rgba(6, 10, 18, 0) 90%, rgb(6 10 18 / 52%) 100%),
+      linear-gradient(90deg, rgb(6 10 18 / 63%) 0%, rgb(6 10 18 / 61%) 40%, rgb(6 10 18 / 42%) 58%, rgba(6, 10, 18, 0.16) 68%, rgba(6, 10, 18, 0) 76%);
   }
 }
 
