@@ -320,6 +320,16 @@ html body .bc-nis.bc-nis { padding-bottom: 0; }
   }
 }
 
+/* Capítulo 3: cielo claro. El velo de capítulo se mantiene y se suma
+   un lateral del 88 % al 0 % y uno superior del 75 % al 0 %. */
+.bc-nis-hero.is-chapter:has(img[src*="cap3-hero"])::after {
+  background:
+    linear-gradient(180deg, rgba(6, 10, 18, 0.75) 0%, rgba(6, 10, 18, 0) 46%),
+    linear-gradient(90deg, rgba(6, 10, 18, 0.88) 0%, rgba(6, 10, 18, 0) 68%),
+    linear-gradient(180deg, rgba(6, 10, 18, 0) 70%, rgba(6, 10, 18, 1) 100%),
+    linear-gradient(90deg, rgba(6, 10, 18, 0.94) 0%, rgba(6, 10, 18, 0.72) 55%, rgba(6, 10, 18, 0.15) 100%);
+}
+
 .bc-nis-trail {
   position: absolute;
   inset: 0;
@@ -1251,6 +1261,30 @@ html body .bc-nis.bc-nis { padding-bottom: 0; }
 
 .bc-nis-prose .bc-nis-figure figcaption { margin-top: 12px; }
 
+.bc-nis-pullquote {
+  margin: 32px 0;
+  padding: 4px 0 4px 20px;
+  border-left: 2px solid var(--bc-nis-ardora);
+}
+
+.bc-nis-prose .bc-nis-pullquote p {
+  margin: 0;
+  font-family: var(--bc-nis-serif);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 40px;
+  color: var(--bc-nis-espuma);
+}
+
+.bc-nis-pullquote footer {
+  margin-top: 12px;
+  font-family: var(--bc-nis-sans);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--bc-nis-ardora);
+}
+
 .bc-nis > .bc-nis-video {
   width: min(1200px, calc(100% - 2 * var(--bc-nis-pad)));
   max-width: none;
@@ -1420,6 +1454,52 @@ html body .bc-nis.bc-nis { padding-bottom: 0; }
 }
 
 .bc-nis-gen tbody td:nth-child(3) { font-weight: 400; font-size: 17px; line-height: 24px; }
+
+.bc-nis-contacts caption,
+.bc-nis-sheet caption {
+  font-family: var(--bc-nis-serif);
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 32px;
+  color: var(--bc-nis-espuma);
+  margin: 0 0 28px;
+}
+
+.bc-nis-contacts tbody td:nth-child(2) {
+  color: var(--bc-nis-espuma);
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 24px;
+}
+
+.bc-nis .bc-nis-phone {
+  display: block;
+  font-family: var(--bc-nis-sans);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 30px;
+  color: var(--bc-nis-faro);
+  text-decoration: none;
+}
+
+.bc-nis .bc-nis-phone:hover { color: var(--bc-nis-faro); }
+
+.bc-nis .bc-nis-mail {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--bc-nis-sans);
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 24px;
+  color: var(--bc-nis-espuma);
+}
+
+.bc-nis-sheet table { margin-bottom: 24px; }
+
+.bc-nis-sheet th,
+.bc-nis-sheet td { font-weight: 400; font-size: 17px; line-height: 24px; color: var(--bc-nis-espuma); }
+
+.bc-nis-faq .bc-nis-sources { margin-top: 28px; font-size: 15px; line-height: 22px; }
 
 .bc-nis-band .bc-nis-sources,
 .bc-nis-compare .bc-nis-sources { font-size: 15px; line-height: 22px; }
@@ -2177,6 +2257,41 @@ a.bc-nis-next[aria-disabled="true"] { cursor: default; }
   .bc-nis-gen tbody th[scope="row"] { width: auto; font-size: 16px; }
 
   .bc-nis-gen td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    font-family: var(--bc-nis-sans);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bc-nis-niebla);
+  }
+
+  .bc-nis-sheet thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .bc-nis-sheet,
+  .bc-nis-sheet table,
+  .bc-nis-sheet tbody,
+  .bc-nis-sheet tr,
+  .bc-nis-sheet th,
+  .bc-nis-sheet td { display: block; width: auto; }
+
+  .bc-nis-sheet tr { padding: 14px 0 8px; border-bottom: 1px solid var(--bc-nis-linea); }
+
+  .bc-nis-sheet td,
+  .bc-nis-sheet tbody th { border: 0; padding: 4px 0; }
+
+  .bc-nis-sheet tbody th[scope="row"] { width: auto; font-size: 16px; }
+
+  .bc-nis-sheet td::before {
     content: attr(data-label);
     display: block;
     margin-bottom: 2px;
