@@ -254,11 +254,15 @@ html body .bc-nis.bc-nis { padding-bottom: 0; }
   margin-left: calc(50% - 50vw);
 }
 
-/* Mientras se mide, la banda vuelve a su sitio: el 100vw falsea el borde. */
+/* Mientras se mide, la banda vuelve a su sitio: el 100vw y el margen
+   negativo del CSS falsean el borde. */
 .bc-nis-hero[data-bc-nis-measuring],
 .bc-nis-cierre[data-bc-nis-measuring],
 .bc-nis-credits[data-bc-nis-measuring],
-.bc-nis-tech-stage[data-bc-nis-measuring] {
+.bc-nis-tech-stage[data-bc-nis-measuring],
+.bc-nis-stream .bc-nis-band[data-bc-nis-measuring],
+.bc-nis-stream .bc-nis-compare[data-bc-nis-measuring],
+.bc-nis-stream .bc-nis-techs[data-bc-nis-measuring] {
   width: auto;
   margin-left: 0;
   margin-right: 0;
@@ -321,6 +325,10 @@ html body .bc-nis.bc-nis { padding-bottom: 0; }
 
   .bc-nis-hero.is-chapter:has(img[src*="cap3-hero"]) .bc-nis-wrap {
     width: min(520px, 40vw, calc(100% - 2 * var(--bc-nis-pad)));
+  }
+
+  .bc-nis-hero.is-chapter:has(img[src*="cap3-hero"]) .bc-nis-hero-media img {
+    object-position: 8% 50%;
   }
 }
 

@@ -196,11 +196,17 @@
         var rect = band.getBoundingClientRect();
         snapshot.push({ band: band, left: rect.left, bandWidth: rect.width });
       });
+      var desktop = window.matchMedia("(min-width: 1100px)").matches;
       Array.prototype.forEach.call(snapshot, function (item) {
         var band = item.band;
         band.removeAttribute("data-bc-nis-measuring");
         var stage = band.classList.contains("bc-nis-tech-stage");
         if (stage && !narrow.matches) {
+          band.style.marginLeft = "";
+          band.style.marginRight = "";
+          band.style.width = "";
+          band.style.paddingLeft = "";
+          band.style.paddingRight = "";
           band.removeAttribute("data-bc-nis-bled");
           return;
         }
@@ -211,8 +217,13 @@
         band.style.width = width + "px";
         if (hold) {
           band.style.boxSizing = "border-box";
-          band.style.paddingLeft = Math.max(0, left) + "px";
-          band.style.paddingRight = Math.max(0, width - left - item.bandWidth) + "px";
+          if (desktop) {
+            band.style.paddingLeft = Math.max(0, left) + "px";
+            band.style.paddingRight = Math.max(0, width - left - item.bandWidth) + "px";
+          } else {
+            band.style.paddingLeft = "var(--bc-nis-pad)";
+            band.style.paddingRight = "var(--bc-nis-pad)";
+          }
           band.setAttribute("data-bc-nis-bled", "1");
         }
       });
