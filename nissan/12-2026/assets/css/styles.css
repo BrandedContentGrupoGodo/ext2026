@@ -338,18 +338,6 @@ html body .bc-nis.bc-nis { padding-bottom: 0; }
     line-height: 1.15;
     max-width: none;
   }
-
-  .bc-nis-hero.is-chapter:has(img[src*="cap3-hero"]) .bc-nis-hero-media img {
-    object-position: 0% 50%;
-  }
-}
-
-/* Capítulo 3: el mismo criterio que el capítulo 1 (oscuro a la izquierda).
-   El velo cubre la columna de 780 px y se abre a la derecha. */
-.bc-nis-hero.is-chapter:has(img[src*="cap3-hero"])::after {
-  background:
-    linear-gradient(180deg, rgba(6, 10, 18, 0) 92%, rgba(6, 10, 18, 1) 100%),
-    linear-gradient(90deg, rgba(6, 10, 18, 0.94) 0%, rgba(6, 10, 18, 0.86) 42%, rgba(6, 10, 18, 0.78) 66%, rgba(6, 10, 18, 0.16) 84%, rgba(6, 10, 18, 0) 100%);
 }
 
 @media (max-width: 767px) {
@@ -362,10 +350,6 @@ html body .bc-nis.bc-nis { padding-bottom: 0; }
   .bc-nis-hero.is-chapter:has(img[src*="cap3-hero"]) .bc-nis-hero-content {
     padding-top: 88px;
     padding-bottom: 20px;
-  }
-
-  .bc-nis-hero.is-chapter:has(img[src*="cap3-hero"])::after {
-    background: linear-gradient(180deg, rgba(6, 10, 18, 0.92) 0%, rgba(6, 10, 18, 0.82) 36%, rgba(6, 10, 18, 0.76) 88%, rgba(6, 10, 18, 0.62) 100%);
   }
 }
 
