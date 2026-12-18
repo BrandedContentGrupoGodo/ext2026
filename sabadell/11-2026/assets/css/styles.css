@@ -146,13 +146,18 @@
 .bc-sabadell a.bc-sabadell-btn.is-ghost:focus-visible { color: var(--bc-sabadell-azul); }
 
 .bc-sabadell a.bc-sabadell-btn.is-on-blue,
-.bc-sabadell a.bc-sabadell-btn.is-on-blue:hover,
 .bc-sabadell a.bc-sabadell-btn.is-on-blue:focus,
-.bc-sabadell a.bc-sabadell-btn.is-on-blue:focus-visible,
 .bc-sabadell span.bc-sabadell-btn.is-on-blue {
-  background: var(--bc-sabadell-blanco);
-  color: var(--bc-sabadell-azul);
+  background: var(--bc-sabadell-azul);
+  color: var(--bc-sabadell-blanco);
   border: 0;
+  text-decoration: none;
+}
+
+.bc-sabadell a.bc-sabadell-btn.is-on-blue:hover,
+.bc-sabadell a.bc-sabadell-btn.is-on-blue:focus-visible {
+  background: var(--bc-sabadell-negro);
+  color: var(--bc-sabadell-blanco);
   text-decoration: none;
 }
 
@@ -789,20 +794,26 @@
 
 .bc-sabadell-decision-by { font-size: 15px; font-weight: 600; }
 
-.bc-sabadell-decision-cta {
+.bc-sabadell .bc-sabadell-decision-copy > .bc-sabadell-decision-cta {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 24px;
-  padding-top: 28px;
-  border-top: 1px solid var(--bc-sabadell-blanco);
+  width: 100%;
+  margin-top: 24px;
+  padding: 32px;
+  border: 0;
+  border-radius: 0;
+  background: var(--bc-sabadell-blanco);
+  color: var(--bc-sabadell-negro);
 }
 
 .bc-sabadell .bc-sabadell-decision-cta-text {
   margin: 0;
-  max-width: 640px;
-  color: var(--bc-sabadell-blanco);
-  font-size: 20px;
+  max-width: 680px;
+  color: var(--bc-sabadell-negro);
+  font-family: var(--bc-sabadell-font);
+  font-size: 19px;
   font-weight: 400;
   line-height: 1.5;
 }
@@ -816,6 +827,10 @@
   max-width: 100%;
   height: auto;
   white-space: normal;
+}
+
+.bc-sabadell .bc-sabadell-decision-cta :focus-visible {
+  outline-color: var(--bc-sabadell-negro);
 }
 
 /* Sobre la serie (hub) */
@@ -1473,6 +1488,10 @@
   .bc-sabadell .bc-sabadell-body > .bc-sabadell-break { margin: 48px auto; }
   .bc-sabadell-stat { flex-direction: column; align-items: flex-start; gap: 16px; }
   .bc-sabadell-people { grid-template-columns: 1fr; }
+  .bc-sabadell .bc-sabadell-decision-copy > .bc-sabadell-decision-cta {
+    margin-top: 0;
+    padding: 24px;
+  }
   .bc-sabadell-mast { padding: 48px 0 40px; }
   .bc-sabadell-body { padding: 48px 0; }
   .bc-sabadell-follow { padding: 64px 0; }
