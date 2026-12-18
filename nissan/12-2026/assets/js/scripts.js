@@ -312,7 +312,6 @@
     if (!host) return;
     var ctx = canvas.getContext("2d");
     if (!ctx) return;
-    var faint = canvas.getAttribute("data-bc-nis-trail") === "tenue";
     var coarse = window.matchMedia("(hover: none), (pointer: coarse)").matches;
     var parts = [];
     var max = 40;
@@ -355,8 +354,8 @@
           vx: Math.cos(a) * v,
           vy: Math.sin(a) * v,
           life: 1,
-          decay: faint ? 0.028 + Math.random() * 0.02 : 0.014 + Math.random() * 0.012,
-          r: (faint ? 1.1 : 1.6) + Math.random() * (faint ? 1.1 : 1.8)
+          decay: 0.014 + Math.random() * 0.012,
+          r: 1.6 + Math.random() * 1.8
         });
       }
     }
@@ -378,7 +377,7 @@
           continue;
         }
         ctx.beginPath();
-        ctx.fillStyle = "rgba(70,240,224," + (p.life * (faint ? 0.4 : 0.72)).toFixed(3) + ")";
+        ctx.fillStyle = "rgba(70,240,224," + (p.life * 0.72).toFixed(3) + ")";
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();
       }
@@ -398,7 +397,7 @@
         if (e.pointerType === "mouse") return;
         var p = point(e);
         if (!p) return;
-        spawn(p.x, p.y, faint ? 8 : 14, faint ? 1.1 : 1.7);
+        spawn(p.x, p.y, 14, 1.7);
         kick();
       });
       return;
@@ -408,7 +407,7 @@
       if (e.pointerType && e.pointerType !== "mouse") return;
       var p = point(e);
       if (!p) return;
-      spawn(p.x, p.y, faint ? 1 : 2, faint ? 0.35 : 0.65);
+      spawn(p.x, p.y, 2, 0.65);
       kick();
     });
   }
