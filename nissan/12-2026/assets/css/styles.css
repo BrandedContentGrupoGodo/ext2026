@@ -318,16 +318,24 @@ html body .bc-nis.bc-nis { padding-bottom: 0; }
   .bc-nis-hero.is-chapter:has(img[src*="cap2-hero"]) .bc-nis-wrap {
     width: min(700px, 48vw, calc(100% - 2 * var(--bc-nis-pad)));
   }
+
+  .bc-nis-hero.is-chapter:has(img[src*="cap3-hero"]) .bc-nis-wrap {
+    width: min(520px, 40vw, calc(100% - 2 * var(--bc-nis-pad)));
+  }
 }
 
-/* Capítulo 3: cielo claro. El velo de capítulo se mantiene y se suma
-   un lateral del 88 % al 0 % y uno superior del 75 % al 0 %. */
+/* Capítulo 3: el mismo criterio que el capítulo 1 (oscuro a la izquierda).
+   El faro y el coche quedan a la derecha, así que el velo cae antes. */
 .bc-nis-hero.is-chapter:has(img[src*="cap3-hero"])::after {
   background:
-    linear-gradient(180deg, rgba(6, 10, 18, 0.75) 0%, rgba(6, 10, 18, 0) 46%),
-    linear-gradient(90deg, rgba(6, 10, 18, 0.88) 0%, rgba(6, 10, 18, 0) 68%),
-    linear-gradient(180deg, rgba(6, 10, 18, 0) 70%, rgba(6, 10, 18, 1) 100%),
-    linear-gradient(90deg, rgba(6, 10, 18, 0.94) 0%, rgba(6, 10, 18, 0.72) 55%, rgba(6, 10, 18, 0.15) 100%);
+    linear-gradient(180deg, rgba(6, 10, 18, 0) 88%, rgba(6, 10, 18, 1) 100%),
+    linear-gradient(90deg, rgba(6, 10, 18, 0.94) 0%, rgba(6, 10, 18, 0.86) 32%, rgba(6, 10, 18, 0.78) 44%, rgba(6, 10, 18, 0.12) 58%, rgba(6, 10, 18, 0) 74%);
+}
+
+@media (max-width: 767px) {
+  .bc-nis-hero.is-chapter:has(img[src*="cap3-hero"])::after {
+    background: linear-gradient(180deg, rgba(6, 10, 18, 0.92) 0%, rgba(6, 10, 18, 0.82) 40%, rgba(6, 10, 18, 0.76) 76%, rgba(6, 10, 18, 0.1) 92%, rgba(6, 10, 18, 0) 100%);
+  }
 }
 
 .bc-nis-trail {
@@ -1257,13 +1265,17 @@ html body .bc-nis.bc-nis { padding-bottom: 0; }
 
 .bc-nis-prose .bc-nis-figure { margin: 16px 0; }
 
+.bc-nis-prose .bc-nis-figure:has(img[src*="cap3-"]) { margin: 40px 0; }
+
+.bc-nis-prose .bc-nis-figure:has(img[src*="cap3-"]) img { display: block; }
+
 .bc-nis-prose .bc-nis-figure img { width: 100%; height: auto; border-radius: 4px; }
 
 .bc-nis-prose .bc-nis-figure figcaption { margin-top: 12px; }
 
-.bc-nis-pullquote {
+.bc-nis .bc-nis-pullquote {
   margin: 32px 0;
-  padding: 4px 0 4px 20px;
+  padding: 4px 0 4px 24px;
   border-left: 2px solid var(--bc-nis-ardora);
 }
 
@@ -2124,6 +2136,8 @@ a.bc-nis-next[aria-disabled="true"] { cursor: default; }
 
   .bc-nis-hero.is-chapter { min-height: 0; }
 
+  .bc-nis-hero.is-chapter:has(img[src*="cap3-hero"]) { min-height: 1040px; }
+
   .bc-nis-chapters-block { margin-top: 40px; }
 }
 
@@ -2223,6 +2237,10 @@ a.bc-nis-next[aria-disabled="true"] { cursor: default; }
   .bc-nis-answer p:last-child,
   .bc-nis-prose p { font-size: 18px; line-height: 30px; }
 
+  .bc-nis-prose .bc-nis-figure:has(img[src*="cap3-"]) { margin: 32px 0; }
+
+  .bc-nis .bc-nis-pullquote { padding-left: 20px; }
+
   .bc-nis-steps { grid-template-columns: 1fr; }
 
   .bc-nis-section { padding: 48px 0; }
@@ -2284,12 +2302,36 @@ a.bc-nis-next[aria-disabled="true"] { cursor: default; }
   .bc-nis-sheet th,
   .bc-nis-sheet td { display: block; width: auto; }
 
-  .bc-nis-sheet tr { padding: 14px 0 8px; border-bottom: 1px solid var(--bc-nis-linea); }
+  .bc-nis-contacts tbody,
+  .bc-nis-sheet tbody {
+    display: grid;
+    gap: 12px;
+  }
 
+  .bc-nis-contacts tr,
+  .bc-nis-sheet tr {
+    padding: 18px;
+    border: 0;
+    border-radius: 8px;
+    background: #13283c;
+  }
+
+  .bc-nis-contacts td,
   .bc-nis-sheet td,
-  .bc-nis-sheet tbody th { border: 0; padding: 4px 0; }
+  .bc-nis-contacts tbody th,
+  .bc-nis-sheet tbody th { border: 0; padding: 10px 0 0; }
 
-  .bc-nis-sheet tbody th[scope="row"] { width: auto; font-size: 16px; }
+  .bc-nis-contacts tbody th[scope="row"],
+  .bc-nis-sheet tbody th[scope="row"] {
+    width: auto;
+    margin: 0;
+    padding: 0 0 4px;
+    font-family: var(--bc-nis-serif);
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 26px;
+    color: var(--bc-nis-espuma);
+  }
 
   .bc-nis-sheet td::before {
     content: attr(data-label);
