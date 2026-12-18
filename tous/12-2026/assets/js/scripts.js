@@ -34,8 +34,12 @@
   }
 
   function bindScroll(root) {
+    /* Se oculta cuando el hero empieza a salir por arriba, no por el scroll de la página:
+       en La Vanguardia el contenido no empieza en 0. */
+    var hero = root.querySelector(".bc-tous-hero");
     function apply() {
-      root.classList.toggle("is-scrolled", window.scrollY > 24);
+      var top = hero ? hero.getBoundingClientRect().top : -window.scrollY;
+      root.classList.toggle("is-scrolled", top < -24);
     }
     apply();
     window.addEventListener("scroll", apply, { passive: true });

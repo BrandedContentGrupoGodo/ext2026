@@ -15,11 +15,21 @@
   </style>
   <script>
     (function () {
-      try {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        document.documentElement.classList.add("bc-tous-js");
-      } catch (e) {}
-    })();
+  /* Animación del hero solo cuando las fuentes ya están: evita el salto del titular. */
+  var d = document.documentElement;
+  try { if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; } catch (e) { return; }
+  d.classList.add("bc-tous-js");
+  var done = false;
+  function ready() { if (done) return; done = true; d.classList.add("bc-tous-fonts"); }
+  try {
+    if (!document.fonts || !document.fonts.load) { ready(); return; }
+    window.setTimeout(ready, 1500);
+    Promise.all([
+      document.fonts.load('800 64px "Archivo"'),
+      document.fonts.load('italic 400 124px "Instrument Serif"')
+    ]).then(ready, ready);
+  } catch (e) { ready(); }
+})();
   </script>
   <script type="application/ld+json">
   {
@@ -73,7 +83,7 @@
       <div class="bc-tous-lead-row">
         <p class="bc-tous-lead">Lucir las piezas favoritas, jugar con las combinaciones y dar rienda suelta a la espontaneidad son las claves de una filosofía que TOUS invita a descubrir esta Navidad&nbsp;y disfrutar todo&nbsp;el&nbsp;año.</p>
         <a class="bc-tous-scroll" href="#introduccion" data-bc-nobody>
-          <img src="img/scroll.svg" width="56" height="56" alt="">
+          <svg class="bc-tous-scroll-icon" width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true" focusable="false"><circle cx="28" cy="28" r="27.25" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/><path d="M28 19v17M21 30l7 7 7-7" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span class="bc-tous-sr">Bajar a la introducción</span>
         </a>
       </div>

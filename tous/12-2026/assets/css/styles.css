@@ -198,6 +198,13 @@
   flex: none;
   line-height: 0;
   text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.bc-tous-scroll-icon {
+  display: block;
+  width: 56px;
+  height: 56px;
 }
 
 /* 02 · Introducción */
@@ -821,15 +828,23 @@
     margin-bottom: -0.12em;
   }
 
+  /* Hasta que cargan las fuentes, el titular espera oculto bajo su máscara (máx. 1,5 s). */
   html.bc-tous-js .bc-tous-title-line > span {
     display: block;
+    transform: translateY(110%);
+  }
+
+  html.bc-tous-js .bc-tous-kicker,
+  html.bc-tous-js .bc-tous-lead { opacity: 0; }
+
+  html.bc-tous-js.bc-tous-fonts .bc-tous-title-line > span {
     animation: bc-tous-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
-  html.bc-tous-js .bc-tous-title-l2 > span { animation-delay: 0.15s; }
+  html.bc-tous-js.bc-tous-fonts .bc-tous-title-l2 > span { animation-delay: 0.15s; }
 
-  html.bc-tous-js .bc-tous-kicker,
-  html.bc-tous-js .bc-tous-lead {
+  html.bc-tous-js.bc-tous-fonts .bc-tous-kicker,
+  html.bc-tous-js.bc-tous-fonts .bc-tous-lead {
     animation: bc-tous-fade 0.45s ease 0.5s both;
   }
 
