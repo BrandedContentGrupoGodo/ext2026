@@ -28,7 +28,7 @@
 window.HACER_EMPRESA = {
   hub: "https://www.lavanguardia.com/economia/20261130/11694871/hacer-empresa-decisiones-cambian-rumbo-empresa-sabadell-brl.html",
   hubPrueba: "index.html",
-  enlaceCampañaHub: "",
+  enlaceCampañaHub: "https://www.bancsabadell.com/bsnacional/es/empresas/hub-empresa/hacer-empresa/?dlink=mc-spo:nf-lavanguardia:nc-zzzz_brn_brd_not_punct_hacerempresacomms:c-generico:t-cas:tp-all:sp-tradicional",
   episodios: [
     {
       n: "01",
