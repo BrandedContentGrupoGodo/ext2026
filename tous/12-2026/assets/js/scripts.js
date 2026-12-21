@@ -1,9 +1,33 @@
 /* TOUS · Life is a jewel. Mejora progresiva: sin JS el contenido queda visible. */
 (function () {
+  function revealHero() {
+    var d = document.documentElement;
+    if (d.classList.contains("bc-tous-fonts")) return;
+    var done = false;
+    function ready() {
+      if (done) return;
+      done = true;
+      d.classList.add("bc-tous-fonts");
+    }
+    try {
+      if (!d.classList.contains("bc-tous-js")) {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        d.classList.add("bc-tous-js");
+      }
+      if (!document.fonts || !document.fonts.load) { ready(); return; }
+      window.setTimeout(ready, 1500);
+      Promise.all([
+        document.fonts.load('800 64px "Archivo"'),
+        document.fonts.load('italic 400 124px "Instrument Serif"')
+      ]).then(ready, ready);
+    } catch (e) { ready(); }
+  }
+
   function boot() {
     var root = document.querySelector(".bc-tous");
     if (!root || root.getAttribute("data-bc-tous-init") === "1") return;
     root.setAttribute("data-bc-tous-init", "1");
+    revealHero();
     var reduce = false;
     try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
 

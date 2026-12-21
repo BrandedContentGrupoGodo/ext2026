@@ -828,14 +828,19 @@
     margin-bottom: -0.12em;
   }
 
-  /* Hasta que cargan las fuentes, el titular espera oculto bajo su máscara (máx. 1,5 s). */
+  /* Hasta que cargan las fuentes, el titular espera oculto bajo su máscara.
+     Si Xalok no llega a marcar las fuentes, el texto se muestra igual a los 1,6 s. */
   html.bc-tous-js .bc-tous-title-line > span {
     display: block;
     transform: translateY(110%);
+    animation: bc-tous-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 1.6s both;
   }
 
   html.bc-tous-js .bc-tous-kicker,
-  html.bc-tous-js .bc-tous-lead { opacity: 0; }
+  html.bc-tous-js .bc-tous-lead {
+    opacity: 0;
+    animation: bc-tous-fade 0.45s ease 1.6s both;
+  }
 
   html.bc-tous-js.bc-tous-fonts .bc-tous-title-line > span {
     animation: bc-tous-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
