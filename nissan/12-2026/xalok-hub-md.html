@@ -280,6 +280,19 @@
 <script src="https://brandedcontentgrupogodo.github.io/ext2026/nissan/12-2026/assets/js/scripts.js?v=16"></script>
 <script>
   (function () {
+    var want = "noindex, nofollow";
+    var has = false;
+    document.querySelectorAll('meta[name="robots"]').forEach(function (el) {
+      if ((el.getAttribute("content") || "").trim() === want) has = true;
+    });
+    if (!has && document.head) {
+      var meta = document.createElement("meta");
+      meta.setAttribute("name", "robots");
+      meta.setAttribute("content", want);
+      document.head.appendChild(meta);
+    }
+  })();
+  (function () {
     var ROOT = '.bc-nis';
     var SEL = 'h2, h3, h4, p, li, dt, dd, figcaption, caption, tr';
     var SKIP = '[aria-hidden="true"], [data-bc-nobody], [class*="-credits"]';
