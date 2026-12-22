@@ -9,7 +9,8 @@
   var STORY_URLS = {
     gastronomia: "https://www.lavanguardia.com/comer/20261028/11593743/nietos-bulli-nueva-cocina-catalana-asi-cuece-futuro-gastronomico-barcelona-brl.html",
     arquitectura: "https://www.lavanguardia.com/vida/20261031/11664765/barcelona-futuro-como-cambiara-ciudad-habitamos-brl.html",
-    movilidad: "https://www.lavanguardia.com/vida/20261127/11693105/circularan-coches-conductor-barcelona-asi-sera-movilidad-futuro-brl.html"
+    movilidad: "https://www.lavanguardia.com/vida/20261127/11693105/circularan-coches-conductor-barcelona-asi-sera-movilidad-futuro-brl.html",
+    emprendimiento: "https://www.lavanguardia.com/vida/20261222/11709887/nuevos-emprendedores-autoempleo-tradicional-ia-brl.html"
   };
 
   function isRealUrl(value) {
