@@ -357,6 +357,10 @@ body {
   background-image: url("../img/cap6.jpg");
 }
 
+.eg-delonghi .eg-timeline__media--cap7 {
+  background-image: url("../img/cap7.jpg");
+}
+
 .eg-delonghi .eg-timeline__title {
   margin: 0;
   font-family: var(--font-playfair);
