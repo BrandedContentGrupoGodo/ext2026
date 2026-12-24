@@ -62,7 +62,7 @@ window.HACER_EMPRESA = {
       n: "02",
       empresa: "VICIO",
       sale: "2026-12-28T05:00:00+01:00",
-      url: "",
+      url: "https://www.lavanguardia.com/economia/20261228/11716266/hacer-empresa-vicio-hamburguesas-renunciar-crecer-sabadell-brl.html",
       urlPrueba: "02-vicio.html",
       titular: "Renunciar para crecer: la decisión que ayudó a transformar una pequeña empresa en una marca de éxito",
       titularCorto: "Renunciar para crecer",
