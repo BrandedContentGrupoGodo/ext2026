@@ -19,7 +19,8 @@
    `enlacesCampaña` hace lo mismo con cambio por fecha: se usa el último `desde` ya cumplido
    (en la maqueta, con el reloj de ?fecha). Si no hay ninguno vigente, no hay enlace.
    `enlaceCampañaHub` hace lo mismo en el hub. Vacío = el nombre queda en cursiva, sin enlace.
-   `ctaTexto` y `ctaBoton`, junto con el enlace de campaña vigente, pintan el botón de «La decisión».
+   `ctaTexto` y `ctaBoton` de la serie pintan la tarjeta de «La decisión» en todos los capítulos.
+   Un episodio puede definir los suyos; si no, usa los de la serie. El enlace es el de campaña vigente.
    Si falta el texto, el botón o el enlace, el bloque no se pinta.
    `sobreLaSerie` es el cierre común de los capítulos. `sobreLaSerieHub` es el párrafo de «Sobre la serie» del hub: hoy es más largo y se conserva tal cual.
    `creditos` es la línea de créditos de todas las piezas. serie.js los pinta en los contenedores vacíos.
@@ -34,6 +35,8 @@ window.HACER_EMPRESA = {
   sobreLaSerie: "Hacer empresa es una serie de seis conversaciones en vídeo, impulsada por Banco Sabadell, que explora los momentos decisivos de diferentes proyectos empresariales.",
   sobreLaSerieHub: "Hacer empresa es una serie de seis conversaciones en vídeo, impulsada por Banco Sabadell, que explora los momentos decisivos de diferentes proyectos empresariales: las decisiones que marcaron su futuro y las personas que hicieron posible llevarlas adelante.",
   creditos: "Coordinación: Helena Moreno | Diseño y maquetación: Alejandra Santander | Redacción: Alejandra Muñoz | Producción audiovisual: After y Linkvids | Un proyecto de Brandslab. Godó Nexus.",
+  ctaTexto: "¿Qué decisiones pueden cambiar el futuro de una empresa? Emprender implica asumir riesgos, aprender de los errores y saber renunciar a determinados caminos para avanzar en otros. Descubre cómo han afrontado estos desafíos los protagonistas de Hacer empresa, un proyecto de Banco Sabadell que puedes seguir en Sabadell Hub Empresa",
+  ctaBoton: "Explora más historias empresariales",
   episodios: [
     {
       n: "01",
@@ -52,8 +55,6 @@ window.HACER_EMPRESA = {
       imgMiniAlt: "Jesús Ballvé, fundador y CEO de NOX",
       youtubeId: "Q5CPpiYf7tk",
       enlaceCampaña: "https://www.bancsabadell.com/bsnacional/es/empresas/hub-empresa/hacer-empresa/nox/?dlink=mc-spo:nf-la_vanguardia:nc-zzzz_brn_brd_not_punct_hacerempresacomms:c-nox:f-art%C3%ADculo_:tp-all:sp-tradicional",
-      ctaTexto: "",
-      ctaBoton: "",
       decision: "Viajar a China con una pala y una última oportunidad", /* provisional */
       cita: "“Los fallos habían sido nuestros y estaba en nuestra mano rectificar y aprender, y volver a hacerlo bien”", /* provisional */
       autorCita: "Jesús Ballvé, fundador y CEO de NOX"
@@ -77,8 +78,6 @@ window.HACER_EMPRESA = {
         { desde: "2026-12-28T00:00:00+01:00", url: "https://www.bancsabadell.com/bsnacional/es/empresas/hub-empresa/hacer-empresa/vicio/?dlink=mc-spo:nf-lavanguardia:nc-zzzz_brn_brd_not_punct_hacerempresacomms:c-vicio:f-articulo_:t-cas:tp-all:sp-tradicional" },
         { desde: "2026-12-29T00:00:00+01:00", url: "https://www.bancsabadell.com/bsnacional/es/empresas/hub-empresa/hacer-empresa/?dlink=mc-spo:nf-lavanguardia:nc-zzzz_brn_brd_not_punct_hacerempresacomms:c-vicio:f-articulo_:t-cas:tp-all:sp-tradicional" }
       ],
-      ctaTexto: "¿Qué decisiones pueden cambiar el futuro de una empresa? Emprender implica asumir riesgos, aprender de los errores y saber renunciar a determinados caminos para avanzar en otros. Descubre cómo han afrontado estos desafíos los protagonistas de Hacer empresa, un proyecto de Banco Sabadell que puedes seguir en Sabadell Hub Empresa",
-      ctaBoton: "Explora más historias empresariales",
       decision: "Dejar las pizzas para centrarse solo en las hamburguesas",
       cita: "Una gran simplicidad externa cobija una gran complejidad interna",
       autorCita: "Mariano Citterio, chef ejecutivo de VICIO"

@@ -585,9 +585,10 @@
 
   function ctaCapituloHtml(ep, now) {
     var raw = (ep && ep.raw) || {};
+    var data = window.HACER_EMPRESA || {};
     var href = enlaceCampañaDe(raw, now);
-    var texto = campo(raw.ctaTexto);
-    var boton = campo(raw.ctaBoton);
+    var texto = campo(raw.ctaTexto) || campo(data.ctaTexto);
+    var boton = campo(raw.ctaBoton) || campo(data.ctaBoton);
     if (!(href && texto && boton)) return "";
     var flecha = '<span aria-hidden="true">→</span>';
     return '<div class="bc-sabadell-decision-cta">'
