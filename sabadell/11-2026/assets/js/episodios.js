@@ -21,6 +21,8 @@
    `enlaceCampañaHub` hace lo mismo en el hub. Vacío = el nombre queda en cursiva, sin enlace.
    `ctaTexto` y `ctaBoton`, junto con el enlace de campaña vigente, pintan el botón de «La decisión».
    Si falta el texto, el botón o el enlace, el bloque no se pinta.
+   `sobreLaSerie` es el cierre común de los capítulos. `sobreLaSerieHub` es el párrafo de «Sobre la serie» del hub: hoy es más largo y se conserva tal cual.
+   `creditos` es la línea de créditos de todas las piezas. serie.js los pinta en los contenedores vacíos.
 
    Imagen: primero `img` / `imgMini`. Si faltan y hay `youtubeId`, la miniatura de YouTube.
    Los campos marcados como provisionales puede cambiarlos el cliente.
@@ -29,6 +31,9 @@ window.HACER_EMPRESA = {
   hub: "https://www.lavanguardia.com/economia/20261130/11694871/hacer-empresa-decisiones-cambian-rumbo-empresa-sabadell-brl.html",
   hubPrueba: "index.html",
   enlaceCampañaHub: "https://www.bancsabadell.com/bsnacional/es/empresas/hub-empresa/hacer-empresa/?dlink=mc-spo:nf-lavanguardia:nc-zzzz_brn_brd_not_punct_hacerempresacomms:c-generico:t-cas:tp-all:sp-tradicional",
+  sobreLaSerie: "Hacer empresa es una serie de seis conversaciones en vídeo, impulsada por Banco Sabadell, que explora los momentos decisivos de diferentes proyectos empresariales.",
+  sobreLaSerieHub: "Hacer empresa es una serie de seis conversaciones en vídeo, impulsada por Banco Sabadell, que explora los momentos decisivos de diferentes proyectos empresariales: las decisiones que marcaron su futuro y las personas que hicieron posible llevarlas adelante.",
+  creditos: "Coordinación: Helena Moreno | Diseño y maquetación: Alejandra Santander | Redacción: Alejandra Muñoz | Producción audiovisual: After y Linkvids | Un proyecto de Brandslab. Godó Nexus.",
   episodios: [
     {
       n: "01",

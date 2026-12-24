@@ -82,6 +82,7 @@
       ? withFecha((data.hubPrueba && String(data.hubPrueba).trim()) || "index.html")
       : ((data.hub && String(data.hub).trim()) || "");
     applyHubLinks(root, hubHref);
+    paintCommon(root, pieza, eps);
 
     if (pieza === "hub") renderHub(root, eps);
     else renderCapitulo(root, pieza, eps, hubHref, local, now);
@@ -389,6 +390,35 @@
     root.querySelectorAll("[data-bc-sabadell-hub]").forEach(function (a) {
       a.setAttribute("href", hubHref);
     });
+  }
+
+  function trackSobreLaSerie(pieza, eps) {
+    if (pieza === "hub") return "hub-utm-sobre-la-serie";
+    var ep = null;
+    (eps || []).forEach(function (item) { if (item.n === pieza) ep = item; });
+    var empresa = ep && ep.empresa ? String(ep.empresa).toLowerCase() : "";
+    if (empresa === "nox" || empresa === "vicio") return empresa + "-utm-sobre-la-serie";
+    return "capitulo-utm-cierre";
+  }
+
+  function paintCommon(root, pieza, eps) {
+    var data = window.HACER_EMPRESA || {};
+    var sobre = root.querySelector("[data-bc-sobre-la-serie]");
+    if (sobre) {
+      var texto = campo(pieza === "hub" ? data.sobreLaSerieHub : data.sobreLaSerie);
+      if (texto && texto.indexOf("Hacer empresa") === 0) {
+        var campana = pieza === "hub" ? ' data-bc-enlace-campana="hub"' : " data-bc-enlace-campana";
+        sobre.innerHTML = "<em" + campana + ' data-track="' + esc(trackSobreLaSerie(pieza, eps)) + '">Hacer empresa</em>' + esc(texto.slice("Hacer empresa".length));
+      } else if (texto) {
+        sobre.textContent = texto;
+      }
+    }
+    var creditos = root.querySelector("[data-bc-creditos]");
+    var linea = campo(data.creditos);
+    if (creditos && linea) {
+      var wrap = creditos.querySelector(".bc-sabadell-wrap") || creditos;
+      wrap.innerHTML = '<p class="bc-sabadell-credits-label">Créditos</p><p>' + esc(linea) + "</p>";
+    }
   }
 
   function renderHub(root, eps) {
