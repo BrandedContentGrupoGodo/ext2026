@@ -833,6 +833,24 @@
   outline-color: var(--bc-sabadell-negro);
 }
 
+@media (min-width: 900px) {
+  .bc-sabadell .bc-sabadell-decision-copy > .bc-sabadell-decision-cta {
+    flex-direction: row;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .bc-sabadell .bc-sabadell-decision-cta-text {
+    min-width: 0;
+  }
+
+  .bc-sabadell .bc-sabadell-decision-cta .bc-sabadell-btn.is-on-blue {
+    flex-shrink: 0;
+    margin-left: auto;
+    white-space: nowrap;
+  }
+}
+
 /* Sobre la serie (hub) */
 
 .bc-sabadell-about {
